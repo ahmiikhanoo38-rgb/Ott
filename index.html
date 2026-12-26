@@ -1246,44 +1246,303 @@ body.search-focus header{z-index:75}
 .auth-req-box b{display:block;font-size:14.5px;color:#fff;margin-bottom:5px}
 .auth-req-box p{font-size:12.5px;color:var(--tx2);margin-bottom:12px}
 
+
+/* ---------- DESKTOP INLINE NAV & HERO DUAL IMAGE / ACTIONS ---------- */
+.desk-nav{display:none;align-items:center;gap:4px;margin-left:18px;flex:none}
+.desk-nav button{
+  display:inline-flex;align-items:center;gap:7px;
+  background:transparent;border:1px solid transparent;color:var(--mu);
+  padding:8px 14px;border-radius:999px;font:600 13px 'Inter',sans-serif;
+  cursor:pointer;white-space:nowrap;
+  transition:color .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.desk-nav button i{font-style:normal;display:inline-flex;align-items:center;width:16px;height:16px}
+.desk-nav button i svg{width:15px;height:15px}
+.desk-nav button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.desk-nav button.on{
+  color:#fff;
+  background:linear-gradient(135deg,var(--ah),var(--ac) 60%,var(--adk));
+  border-color:rgba(255,255,255,.2);
+  box-shadow:0 0 18px var(--gl-s);
+}
+.desk-nav button.sub-btn i{color:var(--go)}
+.desk-nav button.sub-btn.on i{color:#ffe58a}
+.s-kbd{
+  display:none;align-items:center;justify-content:center;
+  min-width:22px;height:20px;padding:0 5px;border-radius:6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  color:var(--mu);font:700 10.5px/1 'Inter',monospace;flex:none;pointer-events:none;
+}
+.hero-img-desk{display:none!important}
+.hero-img-mob{display:block}
+.hero-actions{display:none;align-items:center;gap:11px;margin-top:16px;flex-wrap:wrap}
+
+/* ---------- DETAIL & PLAYER DESKTOP WRAPPERS ---------- */
+.dt-hero-info{display:block}
+.dt-side-col{display:block}
+.vp-theater{display:block}
+.vp-main-col{min-width:0}
+.vp-side{display:none}
+.sub-desk-grid{display:block}
+.ac-desk-grid{display:block}
+.uc .card{display:flex;flex-direction:column;height:100%}
+.uc .card .uc-actions{margin-top:auto;padding-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- UNIVERSAL SEARCH RESULTS ---------- */
+.srch-wrap{padding:14px 14px 10px}
+.srch-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.srch-head h3{margin:0}
+.srch-count{
+  font:700 11.5px/1 'Inter',sans-serif;color:var(--tx2);
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid var(--bd);
+}
+.srch-tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none;
+}
+.srch-tabs::-webkit-scrollbar{display:none}
+.srch-tabs button{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  background:var(--sf);color:var(--mu);border:1px solid var(--bd);
+  border-radius:999px;padding:8px 15px;font:600 12.5px 'Inter',sans-serif;cursor:pointer;
+  transition:all .2s var(--spring);
+}
+.srch-tabs button .st-n{
+  font:800 10.5px/1 'Inter',sans-serif;padding:3px 7px;border-radius:999px;
+  background:rgba(255,255,255,.08);color:var(--tx2);
+}
+.srch-tabs button:hover{color:#fff;border-color:rgba(255,255,255,.24);transform:translateY(-1px)}
+.srch-tabs button.on{
+  background:linear-gradient(135deg,var(--ah),var(--adk));
+  color:#fff;border-color:rgba(255,255,255,.22);box-shadow:0 0 18px var(--gl-s);
+}
+.srch-tabs button.on .st-n{background:rgba(255,255,255,.22);color:#fff}
+.srch-sec-h{margin:18px 0 11px;font-size:16.5px;display:flex;align-items:center;gap:9px}
+.srch-sec-h::before{
+  content:'';width:4px;height:17px;border-radius:4px;
+  background:linear-gradient(180deg,var(--ah),var(--adk));box-shadow:0 0 10px var(--gl);flex:none;
+}
+.srch-sec-h .sh-cnt{
+  font:700 11px/1 'Inter',sans-serif;color:var(--mu);
+  padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--bd);
+}
+.s-hl{
+  background:rgba(229,9,20,.28);color:#fff;border-radius:4px;
+  padding:0 3px;font-weight:700;
+  box-shadow:inset 0 -1px 0 rgba(255,90,98,.65);
+}
+.s-match-tag{
+  display:inline-flex;align-items:center;gap:4px;margin-top:4px;
+  font:600 10px/1.2 'Inter',sans-serif;color:#ffb4b8;
+  padding:2.5px 6.5px;border-radius:6px;
+  background:rgba(229,9,20,.14);border:1px solid rgba(229,9,20,.28);
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.s-ep-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.s-ep-card{
+  display:flex;gap:13px;padding:10px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(36,40,49,.94),rgba(26,29,36,.95));
+  border:1px solid var(--bd);cursor:pointer;overflow:hidden;
+  transition:transform .22s var(--spring),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.s-ep-card:hover{transform:translateY(-2px);border-color:var(--bd-r);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px var(--gl-s)}
+.s-ep-th{
+  position:relative;flex:none;width:140px;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#0e1014;
+}
+.s-ep-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease)}
+.s-ep-card:hover .s-ep-th img{transform:scale(1.06)}
+.s-ep-play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(0,0,0,.28);opacity:.9;transition:opacity .2s ease,background .2s ease;
+}
+.s-ep-play span{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(229,9,20,.92);color:#fff;box-shadow:0 0 16px var(--gl);
+}
+.s-ep-play svg{width:14px;height:14px;margin-left:1.5px}
+.s-ep-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.s-ep-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--ah);font-weight:700}
+.s-ep-meta .rt{color:var(--mu);font-weight:600}
+.s-ep-title{font:700 14px/1.25 'Plus Jakarta Sans','Inter',sans-serif;color:#fff;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.s-ep-desc{font-size:12px;line-height:1.42;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-cast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s-cast-card{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(36,40,49,.94),rgba(26,29,36,.95));
+  border:1px solid var(--bd);cursor:pointer;min-width:0;
+  transition:transform .22s var(--spring),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.s-cast-card:hover{transform:translateY(-2px);border-color:var(--bd-r);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px var(--gl-s)}
+.s-cast-card img{
+  width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--ac);box-shadow:0 0 14px var(--gl-s);background:var(--sf2);
+}
+.s-cast-info{min-width:0;flex:1}
+.s-cast-name{font:700 13.5px/1.25 'Inter',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;display:block}
+.s-cast-name:hover{color:var(--ah)}
+.s-cast-char{font-size:11.5px;font-weight:700;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-cast-series{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  font:600 10.5px/1 'Inter',sans-serif;color:var(--mu);
+  padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--bd);
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.s-empty{
+  text-align:center;padding:42px 20px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(30,34,42,.7),rgba(20,23,29,.8));
+  border:1px dashed rgba(255,255,255,.14);margin:10px 0 18px;
+}
+.s-empty-ic{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 12px;
+  background:rgba(229,9,20,.14);border:1px solid var(--bd-r);
+  display:grid;place-items:center;color:var(--ah);
+}
+.s-empty-ic svg{width:24px;height:24px}
+.s-empty h4{font:700 17px 'Plus Jakarta Sans',sans-serif;color:#fff;margin-bottom:5px}
+.s-sugg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.s-sugg button{
+  background:var(--sf2);color:var(--tx2);border:1px solid var(--bd);
+  border-radius:999px;padding:7px 14px;font:600 12px 'Inter',sans-serif;cursor:pointer;
+  transition:all .18s ease;
+}
+.s-sugg button:hover{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 0 14px var(--gl)}
+
 /* ---------- DESKTOP RESPONSIVE ---------- */
 @media(min-width:1024px){
-  #app{max-width:1360px}
-  header{padding:13px 32px}
+  #app{max-width:1600px}
+  header{padding:12px 40px;height:70px;gap:16px}
   .logo{font-size:21px}
-  main{padding-bottom:136px}
-  h3{margin:28px 32px 13px;font-size:21px}
-  .pad{padding:20px 32px}
-  .pad h3{margin:24px 0 12px}
-  .row{padding:6px 32px 12px;gap:18px}
-  .pc{width:170px}
-  .tc .rk{font-size:124px;margin-right:-22px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px;padding:6px 32px}
-  body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
-  .pills{padding:16px 32px 10px}
-  .hw{margin:16px auto 10px;max-width:540px;border-radius:26px}
-  .h-nav{display:grid}
-  .ov{padding:28px 36px 36px}
-  .ov h2{font-size:32px}
-  .hero-desc{font-size:13px}
+  .desk-nav{display:flex}
+  nav.dock{display:none!important}
+  .s-kbd{display:inline-flex}
+  main{padding-bottom:64px}
+  h3{margin:30px 40px 14px;font-size:22px}
+  .pad{padding:24px 40px}
+  .pad h3{margin:26px 0 12px}
+  .row{padding:8px 40px 14px;gap:20px}
+  .pc{width:190px}
+  .cw-card{width:288px}
+  .tc .rk{font-size:138px;margin-right:-24px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px;padding:8px 40px}
+  body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:16px}
+  .pills{padding:18px 40px 10px}
+  #top-btn{right:26px;bottom:28px;width:44px;height:44px}
+
+  /* Cinematic Widescreen Hero */
+  .hw{margin:16px 40px 14px;max-width:none;border-radius:26px}
+  .hero{height:clamp(430px,56vh,600px)}
+  .sl{aspect-ratio:auto;height:100%}
+  .hero-img-mob{display:none!important}
+  .hero-img-desk{display:block!important;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .ov{
+    padding:42px 76px 54px;
+    justify-content:center;
+    background:
+      linear-gradient(90deg,rgba(11,13,17,.96) 0%,rgba(11,13,17,.84) 36%,rgba(11,13,17,.36) 62%,rgba(11,13,17,.08) 100%),
+      linear-gradient(180deg,rgba(11,13,17,.22) 0%,transparent 32%,rgba(17,19,23,.92) 100%);
+  }
+  .hero-newep{top:24px;left:76px;font-size:11px;padding:7px 14px}
+  .ov h2{font-size:clamp(34px,3.2vw,48px);max-width:620px;line-height:1.1}
+  .hero-cats{font-size:12.5px;margin-bottom:8px}
+  .hero-desc{font-size:14.5px;line-height:1.55;max-width:540px;-webkit-line-clamp:3;margin-top:10px}
+  .hero-actions{display:flex}
   .dub-pill{font-size:11px;padding:6px 13px}
   .rate-pill{font-size:12.5px;padding:6px 13px}
-  .bn{max-width:1160px;margin:0 auto;border-radius:0 0 24px 24px}
-  .dt-player{max-width:1360px;margin:0 auto}
-  .ucg{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;padding:0 32px}
-  .cast{grid-template-columns:repeat(4,1fr)}
-  .eps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .ep{margin-bottom:0}
-  .ep .th{width:168px}
-  .adw{padding:12px 32px}
-  .top-search-wrap{max-width:480px}
-  .top-search{height:40px;padding:0 15px}
-  nav.dock{width:min(620px,calc(100% - 48px));padding:7px 9px}
-  .dock-tabs{flex:1;gap:4px}
-  .dock-tabs button{flex-direction:row;gap:7px;padding:10px 12px;font-size:12.5px}
-  .sk-hero{max-width:540px;margin:0 auto 18px}
-  .sk-grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px}
+  .dots{left:auto;right:48px;bottom:22px;justify-content:flex-end}
+  .h-nav{display:grid;width:44px;height:44px}
+  .h-nav.prev{left:18px}
+  .h-nav.next{right:18px}
+
+  /* Upcoming */
+  .ucg{grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:24px;padding:0 40px}
+
+  /* Detail Page */
+  .bn{max-width:1360px;margin:0 auto;border-radius:0 0 26px 26px}
+  .dt-player{max-width:1600px;margin:0 auto;aspect-ratio:auto;height:clamp(420px,54vh,590px)}
+  .dt-hero-info{
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;
+    margin-bottom:8px;
+  }
+  .dt-hero-info .studio-bar{margin:0;flex-direction:column;align-items:flex-start;padding:18px 20px}
+  .cast{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px}
+  .eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ep{margin-bottom:0;padding:12px}
+  .ep .th{width:176px}
+
+  /* Search Results */
+  .srch-wrap{padding:20px 40px 14px}
+  .srch-wrap .grid{padding:4px 0 10px}
+  .s-ep-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .s-ep-th{width:176px}
+  .s-cast-grid{grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:15px}
+
+  /* Subscription 2-Column Desktop */
+  .sub-wrap{max-width:1200px;padding:28px 40px 16px}
+  .sub-desk-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:28px;align-items:start}
+  .sub-hero{padding:32px 28px;margin-bottom:0}
+
+  /* Account 2-Column Desktop */
+  .ac{max-width:1240px;padding:28px 40px 16px}
+  .ac-desk-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+  .ac-left-col{position:sticky;top:90px}
+  .ac-right-col h3:first-child{margin-top:0!important}
+
+  /* Admin wider desktop */
+  .adm .pad{max-width:1160px;margin:0 auto}
+
+  /* Ads & Search bar */
+  .adw{padding:14px 40px}
+  .top-search-wrap{max-width:420px;margin-left:auto}
+  .top-search{height:40px;padding:0 12px 0 15px}
+  .sk-hero{max-width:none;margin:16px 40px 18px;aspect-ratio:auto;height:clamp(430px,56vh,600px)}
+  .sk-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px;padding:0 26px}
 }
+@media(min-width:1200px){
+  .vp-theater{
+    display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;
+    padding:20px 40px 16px;align-items:start;max-width:1560px;margin:0 auto;
+  }
+  .vp-theater .vp{border:1px solid var(--bd);border-radius:16px!important;overflow:hidden}
+  .vp-theater .vp-ext-bar{border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px}
+  .vp-theater .pad{padding:18px 2px 0}
+  .vp-side{
+    display:block;
+    background:linear-gradient(180deg,rgba(30,34,42,.92),rgba(20,23,29,.95));
+    border:1px solid var(--bd);border-radius:18px;padding:14px;
+    max-height:calc(100vh - 120px);overflow-y:auto;position:sticky;top:88px;
+    box-shadow:0 14px 36px rgba(0,0,0,.42);
+  }
+  .vp-side-h{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font:800 14px 'Plus Jakarta Sans',sans-serif;color:#fff;
+    padding:2px 4px 12px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:10px;
+  }
+  .vp-side-h span{font:700 11px 'Inter',sans-serif;color:var(--mu)}
+  .vp-side-ep{
+    display:flex;gap:10px;padding:8px;border-radius:12px;cursor:pointer;
+    border:1px solid transparent;margin-bottom:6px;
+    transition:background .16s ease,border-color .16s ease;
+  }
+  .vp-side-ep:hover{background:rgba(255,255,255,.06);border-color:var(--bd)}
+  .vp-side-ep.on{background:rgba(229,9,20,.14);border-color:var(--bd-r)}
+  .vp-side-ep .th{position:relative;width:116px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;flex:none;background:#0d0f13}
+  .vp-side-ep .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .vp-side-ep .inf{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .vp-side-ep .inf b{font-size:12.5px;color:#fff;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .vp-side-ep .inf span{font-size:11px;color:var(--mu)}
+  .vp-side-ep .now-tag{
+    position:absolute;bottom:4px;left:4px;font:800 8.5px/1 'Inter',sans-serif;
+    padding:3px 6px;border-radius:4px;background:var(--ac);color:#fff;text-transform:uppercase;
+  }
+}
+@media(min-width:1440px){
+  .eps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .s-ep-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 
 </style>
 <script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs,fedcm_migration_mod" async=""></script><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs,fedcm_migration_mod" async=""></script><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs" async=""></script><script>var VJS=1</script>
@@ -1359,7 +1618,7 @@ const PLUS_BADGE=()=>`<span class="pb">${IC.crown}<span>PLUS</span></span>`;
 const I18N={
   'English':{
     tagline:'Home of Premium Urdu Dubbing',
-    search:'Search series, genres, cast...',
+    search:'Search series, episodes, cast...',srch_all:'All',srch_series:'Series',srch_eps:'Episodes',srch_cast:'Cast & Crew',srch_try:'Try searching for',srch_empty_d:'No matching series, episodes, or cast found. Try another keyword or tap a suggestion below.',
     tab_home:'Home',tab_series:'Series',tab_up:'Upcoming',tab_sub:'Plus',tab_acct:'Account',
     urdu_dubbed:'Urdu Dubbed',top10:'Top 10 Trending',cw:'Continue Watching',recent:'recent',titles:'titles',found:'found',
     all:'All',up_title:'Upcoming Releases',trailer:'Trailer',details:'Details',save:'Save',saved:'Saved',
@@ -1405,7 +1664,7 @@ const I18N={
   },
   'Urdu':{
     tagline:'پریمیم اردو ڈبنگ کا گھر',
-    search:'سیریز، کیٹیگری یا کاسٹ تلاش کریں...',
+    search:'سیریز، قسط یا کاسٹ تلاش کریں...',srch_all:'سب',srch_series:'سیریز',srch_eps:'اقساط',srch_cast:'کاسٹ اور عملہ',srch_try:'یہ تلاش کریں',srch_empty_d:'کوئی سیریز، قسط یا کاسٹ نہیں ملی۔ کوئی اور لفظ تلاش کریں یا نیچے دیے گئے آپشن پر کلک کریں۔',
     tab_home:'ہوم',tab_series:'سیریز',tab_up:'آنے والی',tab_sub:'پلس',tab_acct:'اکاؤنٹ',
     urdu_dubbed:'اردو ڈبڈ',top10:'ٹاپ 10 ٹرینڈنگ',cw:'دیکھنا جاری رکھیں',recent:'حالیہ',titles:'سیریز',found:'نتائج',
     all:'سب',up_title:'آنے والی سیریز',trailer:'ٹریلر',details:'تفصیلات',save:'محفوظ کریں',saved:'محفوظ شدہ',
@@ -1451,7 +1710,7 @@ const I18N={
   },
   'Roman Urdu':{
     tagline:'Premium Urdu Dubbing Ka Ghar',
-    search:'Series, category ya cast talash karein...',
+    search:'Series, episode ya cast talash karein...',srch_all:'Sab',srch_series:'Series',srch_eps:'Aqsaat',srch_cast:'Cast aur Crew',srch_try:'Ye talash karein',srch_empty_d:'Koi series, episode ya cast nahi mili. Koi aur lafz likhein ya neeche diye gaye suggestion par click karein.',
     tab_home:'Home',tab_series:'Series',tab_up:'Aane Wali',tab_sub:'Plus',tab_acct:'Account',
     urdu_dubbed:'Urdu Dubbed',top10:'Top 10 Trending',cw:'Dekhna Jari Rakhein',recent:'haliya',titles:'series',found:'milay',
     all:'Sab',up_title:'Aane Wali Series',trailer:'Trailer',details:'Tafseel',save:'Save',saved:'Saved',
@@ -1839,10 +2098,10 @@ const TB=[
   ['acct','user','tab_acct','']
 ];
 function updateDock(){
-  document.querySelectorAll('.dock-tabs button').forEach(b=>{
+  document.querySelectorAll('.dock-tabs button, .desk-nav button').forEach(b=>{
     const v=b.dataset.v,row=TB.find(x=>x[0]===v);
     if(row){const sp=b.querySelector('span');if(sp)sp.textContent=t(row[2])}
-    b.classList.toggle('on',v==V.v||(V.v=='detail'&&v==V.from));
+    b.classList.toggle('on',v==V.v||(V.v=='detail'&&v==V.from)||(V.v=='player'&&v==='series'));
   });
   const qi=$('#q');if(qi)qi.placeholder=t('search');
   requestAnimationFrame(updateDockIndicator);
@@ -1852,10 +2111,14 @@ function shell(){
   $('#app').innerHTML=`
     <header>
       <div class="logo" id="lg" onclick="go('home')"></div>
+      <nav class="desk-nav" aria-label="Desktop navigation">
+        ${TB.map(x=>`<button class="tap ${x[3]}" data-v="${x[0]}" onclick="go('${x[0]}')"><i>${IC[x[1]]}</i><span>${e(t(x[2]))}</span></button>`).join('')}
+      </nav>
       <div class="top-search-wrap" onclick="event.stopPropagation()">
         <div class="top-search">
           <span class="s-ic">${IC.search}</span>
-          <input id="q" type="search" placeholder="Search series, genres, cast..." onfocus="openSearchHist()" oninput="onSearch(this.value)" onkeydown="if(event.key==='Enter'){saveSearchTerm(this.value);closeSearchHist()}" autocomplete="off">
+          <input id="q" type="search" placeholder="Search series, episodes, cast..." onfocus="openSearchHist()" oninput="onSearch(this.value)" onkeydown="if(event.key==='Enter'){saveSearchTerm(this.value);closeSearchHist()}" autocomplete="off">
+          <span class="s-kbd">/</span>
           <button class="s-clr" id="sclr" type="button" aria-label="Clear search" onclick="clearSearch()">${IC.close}</button>
         </div>
         <div class="s-hist" id="s-hist"></div>
@@ -1966,6 +2229,12 @@ function renderSearchHist(){
 function openSearchHist(){
   closeMenu();
   histOpen=true;
+  if(q.trim()){
+    document.body.classList.remove('search-focus');
+    const sf=$('#search-fade');if(sf)sf.classList.remove('show');
+    const box=$('#s-hist');if(box)box.classList.remove('show');
+    return;
+  }
   document.body.classList.add('search-focus');
   const sf=$('#search-fade');if(sf)sf.classList.add('show');
   renderSearchHist();
@@ -1998,14 +2267,26 @@ function clearAllSearchHist(ev){
   closeSearchHist();
   toast('Search history cleared');
 }
+let SF='all';
 function onSearch(val){
   q=val;
   const c=$('#sclr');if(c)c.classList.toggle('show',!!val.trim());
   const trimmed=val.trim();
-  if(trimmed.length>=3){saveSearchTerm(trimmed)}
-  if(trimmed){setHash('#/search/'+encodeURIComponent(trimmed),true)}
-  else{setHash(routeHash(V.v,V.id,V.ep),true)}
-  if(histOpen)renderSearchHist();
+  const sf=$('#search-fade'),box=$('#s-hist');
+  if(trimmed){
+    SF='all';
+    document.body.classList.remove('search-focus');
+    if(sf)sf.classList.remove('show');
+    if(box)box.classList.remove('show');
+    setHash('#/search/'+encodeURIComponent(trimmed),true);
+  }else{
+    setHash(routeHash(V.v,V.id,V.ep),true);
+    if(histOpen){
+      document.body.classList.add('search-focus');
+      if(sf)sf.classList.add('show');
+      renderSearchHist();
+    }
+  }
   render(true);
 }
 function clearSearch(){
@@ -2127,7 +2408,8 @@ function home(){
           const hBadge=h.newEp?((h.badge&&String(h.badge).trim())?h.badge:'New Episode Released!'):'';
           return `
           <div class="sl ${i===0?'active':''}" onclick="go('detail',${s.id})">
-            <img src="${im(h.img||s.poster||s.banner,h.title||s.title,600,800)}" alt="${e(h.title||s.title)}">
+            <img class="hero-img-mob" src="${im(h.img||s.poster||s.banner,h.title||s.title,600,800)}" alt="${e(h.title||s.title)}">
+            <img class="hero-img-desk" src="${im(s.banner||h.img||s.poster,h.title||s.title,1280,720)}" alt="${e(h.title||s.title)}">
             ${hBadge?`<span class="hero-newep"><span class="pulse-dot"></span>${e(hBadge)}</span>`:''}
             <div class="ov">
               <div class="hero-meta">
@@ -2137,6 +2419,11 @@ function home(){
               ${hCats?`<div class="hero-cats">${e(hCats)}</div>`:''}
               <h2>${e(h.title||s.title)}</h2>
               ${hDesc?`<p class="hero-desc">${e(hDesc)}</p>`:''}
+              <div class="hero-actions">
+                <button class="btn tap" type="button" onclick="event.stopPropagation();${s.eps.length?`ply(${s.id},0)`:`trl(${s.id})`}">${IC.play}<span>${e(s.eps.length?t('play_ep1'):t('watch_trailer'))}</span></button>
+                <button class="ghost tap" type="button" onclick="event.stopPropagation();go('detail',${s.id})">${e(t('details'))}</button>
+                <button class="ghost tap" type="button" onclick="toggleSave(${s.id},event)">${isSaved(s.id)?IC.star:IC.starO}<span>${e(isSaved(s.id)?t('saved'):t('watchlist'))}</span></button>
+              </div>
             </div>
           </div>`;
         }).join('')}
@@ -2189,7 +2476,7 @@ function upV(){
             <h2 style="font-size:17px;margin-top:10px">${e(s.title)}</h2>
             <p class="mu" style="margin-top:2px">${e(s.categories.map(c=>c.trim()).join(' • '))}</p>
             <p class="mu" style="margin:6px 0 10px">${e((s.desc||'').slice(0,110))}${(s.desc||'').length>110?'…':''}</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="uc-actions">
               <button class="ghost tap" onclick="trl(${s.id})">${IC.play}<span>${e(t('trailer'))}</span></button>
               <button class="btn tap" style="padding:9px 14px;font-size:13px" onclick="go('detail',${s.id})">${e(t('details'))}</button>
               <button class="ghost tap" onclick="toggleSave(${s.id},event)">${isSaved(s.id)?IC.star:IC.starO}<span>${e(isSaved(s.id)?t('saved'):t('save'))}</span></button>
@@ -2207,65 +2494,74 @@ function subV(){
   const acctFirst=(st.acct||'').split('\n')[0]||'';
   return `
     <div class="sub-wrap">
-      <div class="sub-hero spot stagger">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
-          <span class="chip g">${IC.crown}<span>${e(t('sub_badge'))}</span></span>
-          <span class="chip ${U0.plus?'ok':'r'}">${e(U0.plus?t('sub_active'):t('sub_free'))}</span>
-        </div>
-        <div class="price" style="position:relative;z-index:1">${e(st.price)} PKR</div>
-        <p class="mu" style="font-size:13.5px;position:relative;z-index:1">${e(t('sub_note'))}</p>
-        <div class="perks" style="position:relative;z-index:1">
-          <div class="perk"><i>${IC.check}</i><span>${e(t('perk1'))}</span></div>
-          <div class="perk"><i>${IC.check}</i><span>${e(t('perk2'))}</span></div>
-          <div class="perk"><i>${IC.check}</i><span>${e(t('perk3'))}</span></div>
-          <div class="perk"><i>${IC.check}</i><span>${e(t('perk4'))}</span></div>
-        </div>
-        ${U0.plus&&fbUser()?`
-          <div class="card" style="border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.09);text-align:center;margin:10px 0 0;position:relative;z-index:1">
-            <div class="plus-ic" style="margin:0 auto;width:36px;height:36px">${IC.crown}</div>
-            <b style="color:#4ade80;font-size:15.5px;display:block;margin-top:6px">${e(t('sub_active_t'))}</b>
-            <p class="mu" style="margin-top:4px">${e(t('sub_active_d'))} Instant 360p ↔ 1080p switching keeps your exact video timeline.</p>
-          </div>
-        `:!fbUser()?`
-          <div class="auth-req-box" style="position:relative;z-index:1">
-            <b>Sign In Required to Activate Plus</b>
-            <p>Please sign in or create an account first so your Lifetime Plus membership, 1080p Full HD streaming, and instant timeline quality switching stay linked to your account.</p>
-            <button class="btn tap" type="button" onclick="go('acct')">${IC.key}<span>Login / Sign Up First</span></button>
-          </div>
-        `:`
-          <div style="margin-top:14px;position:relative;z-index:1">
-            <b style="font-size:13.5px">${e(t('pay_acct'))}</b>
-            <div class="stp">
-              <span style="flex:1">${e(st.acct)}</span>
-              <button class="ghost sm tap" style="margin:0;flex:none" onclick="copyText(${JSON.stringify(acctFirst)},'Account details copied!')">${IC.copy}<span>${e(t('copy'))}</span></button>
+      <div class="sub-desk-grid">
+        <div>
+          <div class="sub-hero spot stagger">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
+              <span class="chip g">${IC.crown}<span>${e(t('sub_badge'))}</span></span>
+              <span class="chip ${U0.plus?'ok':'r'}">${e(U0.plus?t('sub_active'):t('sub_free'))}</span>
             </div>
-            <div class="steps-list">
-              <div class="step-item"><span class="step-num">1</span><span>${e(t('step1',{p:st.price}))}</span></div>
-              <div class="step-item"><span class="step-num">2</span><span>${e(t('step2'))}</span></div>
-              <div class="step-item"><span class="step-num">3</span><span>${e(t('step3'))}</span></div>
+            <div class="price" style="position:relative;z-index:1">${e(st.price)} PKR</div>
+            <p class="mu" style="font-size:13.5px;position:relative;z-index:1">${e(t('sub_note'))}</p>
+            <div class="perks" style="position:relative;z-index:1">
+              <div class="perk"><i>${IC.check}</i><span>${e(t('perk1'))}</span></div>
+              <div class="perk"><i>${IC.check}</i><span>${e(t('perk2'))}</span></div>
+              <div class="perk"><i>${IC.check}</i><span>${e(t('perk3'))}</span></div>
+              <div class="perk"><i>${IC.check}</i><span>${e(t('perk4'))}</span></div>
             </div>
-            <input id="pw" type="password" placeholder="${e(t('pw_ph'))}">
-            <button class="btn tap" style="width:100%;margin-top:11px" onclick="act()">${IC.crown}<span>${e(t('activate'))}</span></button>
           </div>
-        `}
+
+          <h3 class="rev" style="margin:22px 2px 10px">${e(t('cmp_title'))}</h3>
+          <table class="cmp-tbl rev">
+            <thead><tr><th>${e(t('cmp_feat'))}</th><th>${e(t('cmp_free'))}</th><th style="color:var(--go)"><span style="display:inline-flex;align-items:center;gap:4px">${IC.crown}${e(t('cmp_plus'))}</span></th></tr></thead>
+            <tbody>
+              <tr><td>${e(t('cmp_r1'))}</td><td>${IC.check}</td><td style="color:#4ade80">${IC.check}</td></tr>
+              <tr><td>${e(t('cmp_r2'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
+              <tr><td>${e(t('cmp_r3'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
+              <tr><td>${e(t('cmp_r4'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
+              <tr><td>${e(t('cmp_r6'))}</td><td style="font-weight:600">360p (Free)</td><td style="color:var(--go);font-weight:700">360p &amp; 1080p HD</td></tr>
+              <tr><td>${e(t('cmp_r5'))}</td><td>0 PKR</td><td style="color:var(--go);font-weight:700">${e(st.price)} PKR</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="card spot stagger" style="--d:70ms;border-color:rgba(229,9,20,.32)">
+            ${U0.plus&&fbUser()?`
+              <div style="text-align:center;padding:12px 4px">
+                <div class="plus-ic" style="margin:0 auto;width:44px;height:44px">${IC.crown}</div>
+                <b style="color:#4ade80;font-size:17px;display:block;margin-top:10px">${e(t('sub_active_t'))}</b>
+                <p class="mu" style="margin-top:6px;line-height:1.5">${e(t('sub_active_d'))} Instant 360p ↔ 1080p switching keeps your exact video timeline.</p>
+              </div>
+            `:!fbUser()?`
+              <div class="auth-req-box" style="margin-top:0">
+                <b>Sign In Required to Activate Plus</b>
+                <p>Please sign in or create an account first so your Lifetime Plus membership, 1080p Full HD streaming, and instant timeline quality switching stay linked to your account.</p>
+                <button class="btn tap" type="button" onclick="go('acct')">${IC.key}<span>Login / Sign Up First</span></button>
+              </div>
+            `:`
+              <div>
+                <b style="font-size:15px">${e(t('pay_acct'))}</b>
+                <div class="stp">
+                  <span style="flex:1">${e(st.acct)}</span>
+                  <button class="ghost sm tap" style="margin:0;flex:none" onclick="copyText(${JSON.stringify(acctFirst)},'Account details copied!')">${IC.copy}<span>${e(t('copy'))}</span></button>
+                </div>
+                <div class="steps-list">
+                  <div class="step-item"><span class="step-num">1</span><span>${e(t('step1',{p:st.price}))}</span></div>
+                  <div class="step-item"><span class="step-num">2</span><span>${e(t('step2'))}</span></div>
+                  <div class="step-item"><span class="step-num">3</span><span>${e(t('step3'))}</span></div>
+                </div>
+                <input id="pw" type="password" placeholder="${e(t('pw_ph'))}">
+                <button class="btn tap" style="width:100%;margin-top:11px" onclick="act()">${IC.crown}<span>${e(t('activate'))}</span></button>
+              </div>
+            `}
+          </div>
+          <h3 class="rev" style="margin:18px 2px 10px">${e(t('support'))}</h3>
+          <div class="rev">${soc()}</div>
+        </div>
       </div>
 
-      <h3 class="rev" style="margin:18px 2px 10px">${e(t('cmp_title'))}</h3>
-      <table class="cmp-tbl rev">
-        <thead><tr><th>${e(t('cmp_feat'))}</th><th>${e(t('cmp_free'))}</th><th style="color:var(--go)"><span style="display:inline-flex;align-items:center;gap:4px">${IC.crown}${e(t('cmp_plus'))}</span></th></tr></thead>
-        <tbody>
-          <tr><td>${e(t('cmp_r1'))}</td><td>${IC.check}</td><td style="color:#4ade80">${IC.check}</td></tr>
-          <tr><td>${e(t('cmp_r2'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
-          <tr><td>${e(t('cmp_r3'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
-          <tr><td>${e(t('cmp_r4'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
-          <tr><td>${e(t('cmp_r6'))}</td><td style="font-weight:600">360p (Free)</td><td style="color:var(--go);font-weight:700">360p &amp; 1080p HD</td></tr>
-          <tr><td>${e(t('cmp_r5'))}</td><td>0 PKR</td><td style="color:var(--go);font-weight:700">${e(st.price)} PKR</td></tr>
-        </tbody>
-      </table>
-
       <div class="rev">${AD('b72890')}</div>
-      <h3 class="rev" style="margin:18px 2px 10px">${e(t('support'))}</h3>
-      <div class="rev">${soc()}</div>
       <div class="rev">${AD('b160300')}</div>
     </div>
   `;
@@ -2462,46 +2758,50 @@ function acct(){
   const u=fbUser();
   return `
     <div class="ac">
-      ${!u?authCardHTML(false):`
-      <div class="prof stagger">
-        <div class="av-wrap" style="margin:0 auto">
-          <div class="av-ring ${U0.plus?'pl':''}">
-            <img class="av ${U0.plus?'pl':''}" src="${im(U0.pic,(U0.name||'U')[0],160,160)}" alt="${e(U0.name)}">
+      <div class="ac-desk-grid">
+        <div class="ac-left-col">
+          ${!u?authCardHTML(false):`
+          <div class="prof stagger">
+            <div class="av-wrap" style="margin:0 auto">
+              <div class="av-ring ${U0.plus?'pl':''}">
+                <img class="av ${U0.plus?'pl':''}" src="${im(U0.pic,(U0.name||'U')[0],160,160)}" alt="${e(U0.name)}">
+              </div>
+              <button class="dots-btn" type="button" aria-label="Profile options" onclick="toggleMenu('prof',event)">${IC.dotsV}</button>
+              ${menuOpen==='prof'?menuHTML('prof'):''}
+            </div>
+            <input id="pic-up" type="file" accept="image/*" hidden onchange="rd(this.files[0],200,d=>{U0.pic=d;su();hdr();render(true);toast(t('saved_msg'))})">
+            <div class="prof-name">${e(U0.name||'User')}</div>
+            ${u.email?`<div class="prof-email">${e(u.email)}</div>`:''}
+            <div class="prof-bio">${e(p.bio||'Urdu Plus Viewer')}</div>
+            <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+              <span class="chip ${U0.plus?'g':''}">${U0.plus?IC.crown:''}<span>${e(U0.plus?t('ac_plus_m'):t('ac_free_m'))}</span></span>
+              <button class="ghost sm tap" style="margin:0" onclick="$('#pic-up').click()">${IC.camera}<span>${e(t('m_chg_pic'))}</span></button>
+              <button class="ghost sm tap btn-out" style="margin:0" onclick="doLogout()">${IC.logout}<span>Sign Out</span></button>
+            </div>
+            <div class="prof-stats">
+              <div class="pstat"><b>${U0.watchlist.length}</b><span>${e(t('ac_saved'))}</span></div>
+              <div class="pstat"><b>${U0.history.length}</b><span>${e(t('ac_watched'))}</span></div>
+              <div class="pstat"><b style="color:${U0.plus?'var(--go)':'var(--tx)'}">${U0.plus?'VIP':'Free'}</b><span>${e(t('ac_plan'))}</span></div>
+            </div>
+          </div>`}
+
+          <div class="status-bar spot stagger" style="--d:60ms">
+            <div>
+              <div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${e(t('sub_status'))}</div>
+              <div style="font-size:16.5px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:6px;color:${U0.plus?'var(--go)':'var(--tx)'}">
+                ${U0.plus?IC.crown:''}<span>${e(U0.plus?t('ac_active_st'):t('ac_free_st'))}</span>
+              </div>
+            </div>
+            <button class="btn tap" style="padding:9px 16px;font-size:12.5px" onclick="go('sub')">
+              ${e(U0.plus?t('view_plan'):t('upgrade'))}
+            </button>
           </div>
-          <button class="dots-btn" type="button" aria-label="Profile options" onclick="toggleMenu('prof',event)">${IC.dotsV}</button>
-          ${menuOpen==='prof'?menuHTML('prof'):''}
+          <h3 class="rev" style="margin:20px 2px 10px">${e(t('community'))}</h3>
+          <div class="rev">${soc()}</div>
         </div>
-        <input id="pic-up" type="file" accept="image/*" hidden onchange="rd(this.files[0],200,d=>{U0.pic=d;su();hdr();render(true);toast(t('saved_msg'))})">
-        <div class="prof-name">${e(U0.name||'User')}</div>
-        ${u.email?`<div class="prof-email">${e(u.email)}</div>`:''}
-        <div class="prof-bio">${e(p.bio||'Urdu Plus Viewer')}</div>
-        <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-          <span class="chip ${U0.plus?'g':''}">${U0.plus?IC.crown:''}<span>${e(U0.plus?t('ac_plus_m'):t('ac_free_m'))}</span></span>
-          <button class="ghost sm tap" style="margin:0" onclick="$('#pic-up').click()">${IC.camera}<span>${e(t('m_chg_pic'))}</span></button>
-          <button class="ghost sm tap btn-out" style="margin:0" onclick="doLogout()">${IC.logout}<span>Sign Out</span></button>
-        </div>
-        <div class="prof-stats">
-          <div class="pstat"><b>${U0.watchlist.length}</b><span>${e(t('ac_saved'))}</span></div>
-          <div class="pstat"><b>${U0.history.length}</b><span>${e(t('ac_watched'))}</span></div>
-          <div class="pstat"><b style="color:${U0.plus?'var(--go)':'var(--tx)'}">${U0.plus?'VIP':'Free'}</b><span>${e(t('ac_plan'))}</span></div>
-        </div>
-      </div>`}
 
-      <div class="status-bar spot stagger" style="--d:60ms">
-        <div>
-          <div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${e(t('sub_status'))}</div>
-          <div style="font-size:16.5px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:6px;color:${U0.plus?'var(--go)':'var(--tx)'}">
-            ${U0.plus?IC.crown:''}<span>${e(U0.plus?t('ac_active_st'):t('ac_free_st'))}</span>
-          </div>
-        </div>
-        <button class="btn tap" style="padding:9px 16px;font-size:12.5px" onclick="go('sub')">
-          ${e(U0.plus?t('view_plan'):t('upgrade'))}
-        </button>
-      </div>
-
-      ${AD('b72890')}
-
-      <h3 class="rev" style="margin:20px 2px 10px">${e(t('sec_prof'))}</h3>
+        <div class="ac-right-col">
+          <h3 class="rev" style="margin:20px 2px 10px">${e(t('sec_prof'))}</h3>
       <div class="set-group rev">
         <div class="set-row">
           <div class="sr-left"><span class="sr-ic">${IC.user}</span><div><div class="sr-t">${e(t('s_name'))}</div><div class="sr-d">${e(t('s_name_d'))}</div></div></div>
@@ -2587,9 +2887,10 @@ function acct(){
         </div>
       </div>
 
+        </div>
+      </div>
+      <div class="rev">${AD('b72890')}</div>
       <div class="rev">${AD('b160300')}</div>
-      <h3 class="rev" style="margin:20px 2px 10px">${e(t('community'))}</h3>
-      <div class="rev">${soc()}</div>
     </div>
   `;
 }
@@ -2605,27 +2906,33 @@ function detail(s){
       ${hasTrailer?`<button id="dt-mute" class="dt-mute-btn tap" type="button" aria-label="${DT_MUTED?'Unmute trailer':'Mute trailer'}" onclick="toggleDetailMute(event)">${DT_MUTED?IC.mute:IC.volume}</button>`:''}
     </div>
     <div class="pad" style="position:relative;z-index:2">
-      <h1 style="font-size:25px;line-height:1.18">${e(s.title)}</h1>
-      <div style="margin:10px 0">
-        <span class="chip r">${e(stLbl(s.status))}</span>
-        <span class="chip g">${IC.star}<span>${e(s.rating||'4.8')}</span></span>
-        <span class="chip">${e(t('urdu_dubbed'))}</span>
-        ${s.plus?`<span class="chip g">${IC.crown}<span>PLUS</span></span>`:''}
-        ${s.categories.map(c=>`<span class="chip">${e(c.trim())}</span>`).join('')}
-      </div>
-      <div class="act-row">
-        <button class="btn tap" onclick="${s.eps.length?`ply(${s.id},0)`:`trl(${s.id})`}">${IC.play}<span>${e(s.eps.length?t('play_ep1'):t('watch_trailer'))}</span></button>
-        <button class="ghost tap" onclick="toggleSave(${s.id},event)">${isSaved(s.id)?IC.star:IC.starO}<span>${e(isSaved(s.id)?t('saved'):t('watchlist'))}</span></button>
-        <button class="ghost tap" onclick="shareSeries(${s.id})">${IC.share}<span>${e(t('share'))}</span></button>
-      </div>
-      <p class="mu" style="margin-top:8px;font-size:13.5px;line-height:1.58">${e(s.desc)}</p>
-
-      <div class="studio-bar spot">
-        <div class="sb-info">
-          <div class="sb-name">${IC.mic}<span>${e(sx?s.studio:'Urdu Plus Studio')}</span></div>
-          ${s.studioNote?`<div class="sb-note">${e(s.studioNote)}</div>`:''}
+      <div class="dt-hero-info">
+        <div>
+          <h1 style="font-size:clamp(25px,2.8vw,38px);line-height:1.14">${e(s.title)}</h1>
+          <div style="margin:12px 0">
+            <span class="chip r">${e(stLbl(s.status))}</span>
+            <span class="chip g">${IC.star}<span>${e(s.rating||'4.8')}</span></span>
+            <span class="chip">${e(t('urdu_dubbed'))}</span>
+            ${s.plus?`<span class="chip g">${IC.crown}<span>PLUS</span></span>`:''}
+            ${s.categories.map(c=>`<span class="chip">${e(c.trim())}</span>`).join('')}
+          </div>
+          <div class="act-row">
+            <button class="btn tap" onclick="${s.eps.length?`ply(${s.id},0)`:`trl(${s.id})`}">${IC.play}<span>${e(s.eps.length?t('play_ep1'):t('watch_trailer'))}</span></button>
+            <button class="ghost tap" onclick="toggleSave(${s.id},event)">${isSaved(s.id)?IC.star:IC.starO}<span>${e(isSaved(s.id)?t('saved'):t('watchlist'))}</span></button>
+            <button class="ghost tap" onclick="shareSeries(${s.id})">${IC.share}<span>${e(t('share'))}</span></button>
+          </div>
+          <p class="mu" style="margin-top:10px;font-size:14px;line-height:1.62;max-width:760px">${e(s.desc)}</p>
         </div>
-        <button class="ghost sm tap" style="margin:0;flex:none;border-color:var(--bd-r)" onclick="const el=$('#cast-sec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else toast('No cast listed yet')"><span>${e(t('cast'))}</span>${IC.arrowD}</button>
+        <div class="dt-side-col">
+          <div class="studio-bar spot">
+            <div class="sb-info">
+              <div class="sb-name">${IC.mic}<span>${e(sx?s.studio:'Urdu Plus Studio')}</span></div>
+              ${s.studioNote?`<div class="sb-note">${e(s.studioNote)}</div>`:''}
+              <div class="sb-note" style="margin-top:6px;color:var(--tx2)">${s.eps.length} ${e(t('episodes'))} • ${s.cast.length} ${e(t('cast'))}</div>
+            </div>
+            <button class="ghost sm tap" style="margin:0;flex:none;border-color:var(--bd-r)" onclick="const el=$('#cast-sec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else toast('No cast listed yet')"><span>${e(t('cast'))}</span>${IC.arrowD}</button>
+          </div>
+        </div>
       </div>
 
       ${AD('b300250')}
@@ -3025,6 +3332,8 @@ function player(s){
       <b>${e(s.title)} · ${e(x.title)}</b>
       <span id="vp-q-badge" class="vp-q-badge ${res.actualQ==='1080p'?'hd':''}">${res.actualQ==='1080p'?'1080p HD':'360p'}</span>
     </div>
+    <div class="vp-theater">
+      <div class="vp-main-col">
     ${lk?`
       <div class="card lk">
         <div class="lk-ic">${IC.lock}</div>
@@ -3083,19 +3392,193 @@ function player(s){
       ${!has1080?`<div class="vp-q-na">${IC.hd}<span><b>1080p Not Available</b> — This episode currently streams in 360p only.</span></div>`:''}
       ${savedPos>5&&direct?`<div class="p-resume"><span>${IC.clock} ${e(t('resumed'))} <b>${fmtSec(savedPos)}</b></span><button class="ghost sm" style="margin:0;padding:4px 9px" onclick="delete U0.positions['${key}'];su();const v=$('#vp-vid');if(v)v.currentTime=0;render(true)">${e(t('start_over'))}</button></div>`:''}
     `}
-    ${NAT()}
-    <div class="pad">
-      <h2>${e(x.title)}</h2>
-      <p class="mu">${e(x.rt)} · ${e(s.categories.map(c=>c.trim()).join(' • '))}</p>
-      <p class="mu" style="margin-top:8px;font-size:13.5px">${e(x.desc)}</p>
+        ${NAT()}
+        <div class="pad">
+          <h2 style="font-size:21px">${e(x.title)}</h2>
+          <p class="mu">${e(s.title)} · Ep ${V.ep+1} · ${e(x.rt)} · ${e(s.categories.map(c=>c.trim()).join(' • '))}</p>
+          <p class="mu" style="margin-top:8px;font-size:13.5px;line-height:1.58">${e(x.desc)}</p>
+        </div>
+      </div>
+      <aside class="vp-side" aria-label="Episode playlist">
+        <div class="vp-side-h">
+          <b>${e(t('episodes'))}</b>
+          <span>${s.eps.length} total</span>
+        </div>
+        ${s.eps.map((epItem,idx)=>`
+          <div class="vp-side-ep ${idx===V.ep?'on':''}" onclick="ply(${s.id},${idx})">
+            <div class="th">
+              <img src="${im(epItem.thumb||s.banner,'Ep '+(idx+1),240,135)}" alt="${e(epItem.title)}">
+              ${(s.plus||epItem.plus)?PLUS_BADGE():''}
+              ${idx===V.ep?'<span class="now-tag">Playing</span>':''}
+            </div>
+            <div class="inf">
+              <b>${idx+1}. ${e(epItem.title)}</b>
+              <span>${e(epItem.rt||'')}</span>
+            </div>
+          </div>
+        `).join('')}
+      </aside>
     </div>
   `;
 }
 
+function hlText(txt,rawQ){
+  const safe=e(txt||'');
+  const terms=String(rawQ||'').trim().split(/\s+/).filter(w=>w.length>=2).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!terms.length)return safe;
+  try{
+    const rx=new RegExp('('+terms.join('|')+')','ig');
+    return safe.replace(rx,'<mark class="s-hl">$1</mark>');
+  }catch(x){return safe}
+}
+function matchTokens(hay,tokens){
+  const h=String(hay||'').toLowerCase();
+  return tokens.every(tk=>h.includes(tk));
+}
+function openCastSeries(sid){
+  saveSearchTerm(q);
+  go('detail',sid);
+  setTimeout(()=>{const el=$('#cast-sec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},320);
+}
 function srch(){
-  const k=q.trim().toLowerCase(),
-  l=S.series.filter(s=>(s.title+s.categories.join(' ')+s.desc+s.cast.map(c=>c.name+c.char).join(' ')).toLowerCase().includes(k));
-  return `<h3>${e(t('results'))} “${e(q)}”</h3>`+grid(l)+AD('b46860');
+  const raw=q.trim();
+  const k=raw.toLowerCase();
+  const tokens=k.split(/\s+/).filter(Boolean);
+  const seriesHits=[];
+  const epHits=[];
+  const castHits=[];
+  const heroBySid={};
+  (S.hero||[]).forEach(h=>{heroBySid[h.sid]=(heroBySid[h.sid]||'')+' '+(h.title||'')+' '+(h.desc||'')+' '+(h.tags||'')});
+
+  S.series.forEach(s=>{
+    const cats=(s.categories||[]).join(' ');
+    const sMeta=[s.title,cats,s.desc,s.status,s.rating,s.studio,s.studioNote,heroBySid[s.id]||''].join(' ');
+    const epAll=(s.eps||[]).map((ep,idx)=>[ep.title,ep.desc,ep.rt,'ep '+(idx+1),'episode '+(idx+1),'e'+(idx+1)].join(' ')).join(' ');
+    const castAll=(s.cast||[]).map(c=>[c.name,c.char,c.ig].join(' ')).join(' ');
+
+    if(matchTokens(sMeta,tokens)){
+      let reason='';
+      if(!matchTokens(s.title,tokens)){
+        if(matchTokens(cats,tokens))reason=cats;
+        else if(matchTokens(s.studio||'',tokens))reason='Studio: '+(s.studio||'');
+        else if(matchTokens(s.status||'',tokens))reason=stLbl(s.status);
+        else if(matchTokens(s.desc||'',tokens))reason='Matched in description';
+      }
+      seriesHits.push({s,reason});
+    }else if(matchTokens(sMeta+' '+epAll+' '+castAll,tokens)){
+      seriesHits.push({s,reason:'Contains matching episode/cast'});
+    }
+
+    (s.eps||[]).forEach((ep,idx)=>{
+      const epHay=[ep.title,ep.desc,ep.rt,'ep '+(idx+1),'ep'+(idx+1),'episode '+(idx+1),'episode'+(idx+1),'e'+(idx+1),s.title].join(' ');
+      if(matchTokens(epHay,tokens)){
+        epHits.push({s,ep,idx});
+      }
+    });
+
+    (s.cast||[]).forEach(c=>{
+      const cHay=[c.name,c.char,c.ig,s.title].join(' ');
+      if(matchTokens(cHay,tokens)){
+        castHits.push({s,c});
+      }
+    });
+  });
+
+  const total=seriesHits.length+epHits.length+castHits.length;
+  const tab=SF==='series'||SF==='episodes'||SF==='cast'?SF:'all';
+  const showSeries=(tab==='all'||tab==='series')&&seriesHits.length>0;
+  const showEps=(tab==='all'||tab==='episodes')&&epHits.length>0;
+  const showCast=(tab==='all'||tab==='cast')&&castHits.length>0;
+  const suggs=['Miraculous','Olaf','Aladdin','Lion King','Ladybug','Dhrumani','Taiyab','Animation','Anime','Drama'];
+
+  return `
+    <div class="srch-wrap">
+      <div class="srch-head">
+        <h3>${e(t('results'))} “${e(raw)}”</h3>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="srch-count">${total} ${total===1?'match':'matches'}</span>
+          <button class="ghost sm tap" style="margin:0" type="button" onclick="clearSearch()">${IC.close}<span>Clear</span></button>
+        </div>
+      </div>
+
+      ${total?`
+        <div class="srch-tabs">
+          <button type="button" class="${tab==='all'?'on':''}" onclick="SF='all';render(true)">${e(t('srch_all'))} <span class="st-n">${total}</span></button>
+          <button type="button" class="${tab==='series'?'on':''}" onclick="SF='series';render(true)">${e(t('srch_series'))} <span class="st-n">${seriesHits.length}</span></button>
+          <button type="button" class="${tab==='episodes'?'on':''}" onclick="SF='episodes';render(true)">${e(t('srch_eps'))} <span class="st-n">${epHits.length}</span></button>
+          <button type="button" class="${tab==='cast'?'on':''}" onclick="SF='cast';render(true)">${e(t('srch_cast'))} <span class="st-n">${castHits.length}</span></button>
+        </div>
+
+        ${showSeries?`
+          <h4 class="srch-sec-h">${e(t('srch_series'))} <span class="sh-cnt">${seriesHits.length}</span></h4>
+          <div class="grid">
+            ${seriesHits.map(({s,reason},i)=>`
+              <div class="pc spot stagger" style="--d:${Math.min(i*35,280)}ms" onclick="saveSearchTerm(q);go('detail',${s.id})">
+                <div class="im"><img loading="lazy" src="${im(s.poster,s.title,300,450)}" alt="${e(s.title)}">${stc(s)}${s.plus?PLUS_BADGE():''}</div>
+                <b>${hlText(s.title,raw)}</b>
+                ${reason?`<span class="s-match-tag">${e(reason)}</span>`:''}
+              </div>
+            `).join('')}
+          </div>
+        `:''}
+
+        ${showEps?`
+          <h4 class="srch-sec-h">${e(t('srch_eps'))} <span class="sh-cnt">${epHits.length}</span></h4>
+          <div class="s-ep-grid">
+            ${epHits.map(({s,ep,idx},i)=>`
+              <div class="s-ep-card spot stagger" style="--d:${Math.min(i*35,280)}ms" onclick="saveSearchTerm(q);ply(${s.id},${idx})">
+                <div class="s-ep-th">
+                  <img loading="lazy" src="${im(ep.thumb||s.banner,'Ep '+(idx+1),320,180)}" alt="${e(ep.title)}">
+                  <div class="s-ep-play"><span>${IC.play}</span></div>
+                  ${(s.plus||ep.plus)?PLUS_BADGE():''}
+                </div>
+                <div class="s-ep-body">
+                  <div class="s-ep-meta">
+                    <span>${hlText(s.title,raw)} · Ep ${idx+1}</span>
+                    ${ep.rt?`<span class="rt">• ${e(ep.rt)}</span>`:''}
+                  </div>
+                  <div class="s-ep-title">${hlText(ep.title,raw)}</div>
+                  ${ep.desc?`<div class="s-ep-desc">${hlText(ep.desc,raw)}</div>`:''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `:''}
+
+        ${showCast?`
+          <h4 class="srch-sec-h">${e(t('srch_cast'))} <span class="sh-cnt">${castHits.length}</span></h4>
+          <div class="s-cast-grid">
+            ${castHits.map(({s,c},i)=>{
+              const nm=String(c.name||'').trim();
+              const url=String(c.ig||'').trim();
+              return `
+                <div class="s-cast-card spot stagger" style="--d:${Math.min(i*35,280)}ms" onclick="openCastSeries(${s.id})">
+                  <img loading="lazy" src="${im(c.photo,nm[0]||'?',120,120)}" alt="${e(nm)}">
+                  <div class="s-cast-info">
+                    ${url?`<a class="s-cast-name" href="${e(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">@${hlText(nm,raw)}</a>`:`<span class="s-cast-name">@${hlText(nm,raw)}</span>`}
+                    <div class="s-cast-char">${hlText(c.char,raw)}</div>
+                    <span class="s-cast-series">${hlText(s.title,raw)}</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        `:''}
+
+        ${!showSeries&&!showEps&&!showCast?`<div class="s-empty"><p class="mu">No results in this category. Switch to <b>All</b> to see all ${total} matches.</p><button class="ghost sm tap" style="margin-top:12px" type="button" onclick="SF='all';render(true)">Show All Matches</button></div>`:''}
+      `:`
+        <div class="s-empty">
+          <div class="s-empty-ic">${IC.search}</div>
+          <h4>${e(t('no_match'))}</h4>
+          <p class="mu">${e(t('srch_empty_d'))}</p>
+          <p class="mu" style="margin-top:14px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${e(t('srch_try'))}</p>
+          <div class="s-sugg">
+            ${suggs.map(sg=>`<button type="button" onclick="pickSearchHist(${JSON.stringify(sg)})">${e(sg)}</button>`).join('')}
+          </div>
+        </div>
+      `}
+      ${AD('b46860')}
+    </div>
+  `;
 }
 
 function initReveals(){
@@ -3329,6 +3812,11 @@ addEventListener('keydown',ev=>{
   }
   const tag=(ev.target&&ev.target.tagName)||'';
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  if(ev.key==='/'||((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k')){
+    ev.preventDefault();
+    const qi=$('#q');if(qi){qi.focus();qi.select()}
+    return;
+  }
   if(V.v==='player'&&!VP_STATE.locked&&$('#vp-vid')){
     if(ev.key===' '||ev.code==='Space'){ev.preventDefault();vpTogglePlay()}
     else if(ev.key==='ArrowLeft'){ev.preventDefault();vpSkip(-10)}
