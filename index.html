@@ -1152,6 +1152,100 @@ body.lang-ur .set-row .sr-t,body.lang-ur .set-row .sr-d,body.lang-ur h3,body.lan
 .prof-email{font-size:12px;color:#9aa8bf;margin-top:3px;word-break:break-all}
 .btn-out{border-color:rgba(229,9,20,.45)!important;color:#ff8f96!important}
 
+/* ---------- SINGLE SEARCH CLEAR CROSS & FOCUS FADE ---------- */
+.top-search input[type="search"]::-webkit-search-cancel-button,
+.top-search input[type="search"]::-webkit-search-decoration,
+.top-search input[type="search"]::-webkit-search-results-button,
+.top-search input[type="search"]::-webkit-search-results-decoration{
+  -webkit-appearance:none;
+  appearance:none;
+  display:none;
+}
+#search-fade{
+  position:fixed;
+  inset:0;
+  background:rgba(8,10,14,.74);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  z-index:65;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s var(--ease);
+}
+#search-fade.show{opacity:1;pointer-events:auto}
+body.search-focus header{z-index:75}
+
+/* ---------- EPISODE THUMBNAIL LOCK & DESCRIPTION ELLIPSIS ---------- */
+.ep{align-items:flex-start}
+.ep .th{align-self:flex-start}
+.ep .ep-info{flex:1;min-width:0;overflow:hidden}
+.ep .ep-title{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep .ep-desc{
+  margin-top:3px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  word-break:break-word;
+}
+
+/* ---------- 1080P NOT AVAILABLE BOX & QUALITY BADGES ---------- */
+.vp-q-na{
+  margin:10px 14px 0;
+  padding:10px 13px;
+  border-radius:13px;
+  background:rgba(245,197,66,.08);
+  border:1px solid rgba(245,197,66,.34);
+  color:#ffe28a;
+  font-size:12px;
+  line-height:1.45;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.vp-q-na svg{width:16px;height:16px;flex:none;color:var(--go)}
+.vp-q-na b{color:#fff}
+.vp-q-badge{
+  margin-left:auto;
+  flex:none;
+  font:800 10px/1 'Inter',sans-serif;
+  letter-spacing:.04em;
+  padding:4px 8px;
+  border-radius:7px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--bd);
+  color:var(--tx2);
+}
+.vp-q-badge.hd{
+  background:linear-gradient(135deg,#ffe28a,#d69e18);
+  border-color:rgba(245,197,66,.6);
+  color:#111;
+}
+.vp-q-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  font:800 9px/1 'Inter',sans-serif;
+  letter-spacing:.04em;
+  padding:3px 6px;
+  border-radius:6px;
+  text-transform:uppercase;
+}
+.vp-q-pill.plus{background:linear-gradient(135deg,#ffe28a,#d69e18);color:#111}
+.vp-q-pill.na{background:rgba(255,255,255,.1);color:var(--mu);border:1px solid rgba(255,255,255,.14)}
+.vp-q-pill.free{background:rgba(34,197,94,.16);color:#6ee7a0;border:1px solid rgba(34,197,94,.32)}
+.auth-req-box{
+  margin-top:14px;
+  padding:16px;
+  border-radius:16px;
+  background:rgba(229,9,20,.1);
+  border:1px solid rgba(229,9,20,.38);
+  text-align:center;
+}
+.auth-req-box b{display:block;font-size:14.5px;color:#fff;margin-bottom:5px}
+.auth-req-box p{font-size:12.5px;color:var(--tx2);margin-bottom:12px}
+
 /* ---------- DESKTOP RESPONSIVE ---------- */
 @media(min-width:1024px){
   #app{max-width:1360px}
@@ -1192,7 +1286,7 @@ body.lang-ur .set-row .sr-t,body.lang-ur .set-row .sr-d,body.lang-ur h3,body.lan
 }
 
 </style>
-<script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs" async=""></script><script>var VJS=1</script>
+<script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs,fedcm_migration_mod" async=""></script><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs" async=""></script><script>var VJS=1</script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <!-- Equivalent of: import '@videojs/html/video/player'; '@videojs/html/video/skin'; '@videojs/html/media/mux-video'; '@videojs/html/extensions/mux-data'; -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.2.0/video.js" onerror="VJS=0;window.render&amp;&amp;render()"></script>
@@ -1204,7 +1298,7 @@ body.lang-ur .set-row .sr-t,body.lang-ur .set-row .sr-d,body.lang-ur h3,body.lan
 <script src="https://apis.google.com/js/api.js?onload=__iframefcb612200" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
 <body class="glow-off">
 <div id="app" class=""></div>
-<script id="seed" type="application/json">{"ts":1798289458663,"cats":["Anime","Drama","Animation"],"set":{"logo":"https://ik.imagekit.io/zfn2vbaph/20261221_000444.png","price":"49","acct":"Easypaisa : 0322 4116156\nAccount title: Muhammad Azeem","pass":"090110669","ig":"https://www.instagram.com/urdu_plus1?dmpr=MWlydW5vNjVmeXQyYg==","yt":"https://youtube.com/@urdu_plus?si=vzmcw33wGOww4Cpz","pin":"2580","ad":{}},"hero":[{"rating":"","newEp":true,"badge":"New Episode Released!","sid":1,"title":"Miraculous S6","desc":"Tales Of Ladybug And Cat Noir","tags":"Romance • Adventure • Comedy","img":"https://ik.imagekit.io/zfn2vbaph/1797506233379.jpg"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":2,"title":"The Fragrent Flower Blooms With Dignity ","desc":"The Love Storu Of Rintaro and Kaoruko","tags":"Romance • Comedy • Anime","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000262882119208c739970c2c05.png"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":3,"title":"Miraculous S7","desc":"Tales Of Ladybug And Cat Noir","tags":"Mystery • Romance • Adventure","img":"https://ik.imagekit.io/zfn2vbaph/1797506263024.jpg"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":4,"title":"SECTION E ","desc":"The Chaos Of Ng Section E","tags":"Comedy • Adventure • F-Drama","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000ba9c8211bf14bd36b10e9ba5.png"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":5,"title":"Miraculous World : PARIS","desc":"Tales Of Shadybug And Claw Noir ","tags":"Mystery • Adventure • Animation ","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000cce882119aba001f36712868.png"},{"rating":"","newEp":true,"badge":"New Episode Released!","sid":6,"title":"Olaf Presents ","desc":"Your Favourite Narrator OLAF! ","tags":"Comedy • Animation • Adventure","img":"https://ik.imagekit.io/zfn2vbaph/IMG_20261217_161906.jpg"}],"top":[1,2,4,3,6,5,0,0,0,0],"series":[{"id":1,"title":"Miraculous S6","cat":"Animation","status":"Released","plus":false,"vis":["series"],"desc":"In Season 6 of Miraculous: Tales of Ladybug & Cat Noir, Ladybug and Cat Noir face a new Butterfly Miraculous holder—Lila Rossi—in a revamped, eco-friendly Paris while navigating deeper secrets and personal fallout after Monarch's defeat.","banner":"https://ik.imagekit.io/zfn2vbaph/1796991609377.jpg","poster":"https://ik.imagekit.io/zfn2vbaph/IMG_20261211_174229.jpg","trailer":"https://stream.mux.com/UUL01xoETeIeturoR47fW02D8bpH02U4ykNbYGTwtyGZEE.m3u8","studio":"DUBFLIX","studioNote":"Home of Urdu Dubbing","cast":[{"name":"Dhrumani ","char":"LADYBUG","ig":"https://www.instagram.com/dhrumini__18?cnvx=Zm45Z3E2dDVqNW5i","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210801.jpg"},{"name":"Ahmad Khan","char":"CAT NOIR","ig":"https://www.instagram.com/magnus_dubs?cnvx=MTdpdmFjMDc2eXM4bA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000fee881fabc43dd905371767a.png?updatedAt=1797958214738"},{"name":"Geshna ","char":"CHRYSALIS","ig":"https://www.instagram.com/geshu_dubbzz?knvt=MW1yanU1aTlxNjBtbg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Shubham","char":"RENA ROUGE","ig":"https://www.instagram.com/clone._vocalz?dmpr=emllZzVxYXJmZzNh","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210821.jpg?updatedAt=1797958196522"},{"name":"Iqra Walhani","char":"NATHALIE","ig":"https://www.instagram.com/iqa_dubbed?knvt=MTVpeWc1eHZ1OG9wYg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Harshit","char":"MONARCH","ig":"https://www.instagram.com/mr_harshit_h.a.r?lqvp=M3ZjazgwcWpwejMw","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000001ec8211af6d27f5c5e41986.png?updatedAt=1797958215016"},{"name":"Dev","char":"LUKA","ig":"https://www.instagram.com/dylax_dubs?dmpr=OTJndTRnNzYycDNm","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210811.jpg?updatedAt=1797958199985"},{"name":"Rayan","char":"PLAGG","ig":"https://www.instagram.com/ray_dubs_77?hvrq=bWlyamRmMmhlYTlx","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000045888208968d2f2a609b1c5e.png"},{"name":"Jiya","char":"TIKKI","ig":"https://www.instagram.com/__killua._.dubs?dmpr=MWRsanh0OHoyYXRiag==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Ashik","char":"THÉO BARBOT","ig":"https://www.instagram.com/ashh_dub?lqvp=MXZoaXh2cHNxeHR0dg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Muskaan","char":"TOMOE","ig":"https://www.instagram.com/uchiha_musu.143?gwpx=aGdkeDJrdTgzZzYx","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Pritam","char":"CAMILO PISTA","ig":"https://www.instagram.com/dub_with_devil?evlk=ZWU0cnc1Zm55ZXA1","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210750.jpg?updatedAt=1797958200343"},{"name":"Prem","char":"THE SCEPTER ","ig":"https://www.instagram.com/premdubb?hvrq=MXNuZ3VmOXUwem41Yw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000a7d082088ec22426e6902255.png?updatedAt=1797958214706"},{"name":"Haider","char":"JALIL","ig":"https://www.instagram.com/dubverses.3535018?knvt=MTNkcmJnMTdkaTRqbw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Noor","char":"ROSÉ","ig":"https://www.instagram.com/noorazeem_dubs?bqrl=MWpleW0yMDR1dW9ocA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Taiyab","char":"IVAN","ig":"https://www.instagram.com/taiyyyyyab?fqnt=MXc4NHczYTdubmVsNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000007f108211a0792ad6ca1d55ea.png?updatedAt=1797796510072"},{"name":"Dip ","char":"REVELATOR","ig":"https://www.instagram.com/void.amz._?bqrl=cTFxczR3eHJtYXVq","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000010108208ab8ffcd074d13d40.png?updatedAt=1797958205425"},{"name":"Divya ","char":"SABINE","ig":"https://www.instagram.com/lilyl.ovelego_dubbs?gwpx=MTlheHpxaHAyZnkwNA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Maaya","char":"JULEKA","ig":"https://www.instagram.com/voice_by_maaya07?lqvp=MTljY3NyaWVnNnJ4Mw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Navya Sharma ","char":"MYLENÉ","ig":"https://www.instagram.com/its.navya64?dmpr=eHZjNm9zOTB3anVt","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Pradeep","char":"ALIM","ig":"https://www.instagram.com/2184my_voice?cnvx=MXh1azhmOGppdXhyNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Maahi","char":"KAGAMI","ig":"https://www.instagram.com/destinysouldubs_?hvrq=MW5vcjNsdmJ1NXhlNg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"}],"eps":[{"title":"CLIMATIQUEEN","rt":"23m","desc":"Aurore Gets Akumatized! ","url":"https://stream.mux.com/bRt61Vha5B3Zp1Ov01gliuPwA74MtKAyF7uaPGXA2dlI.m3u8","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/Climatiqueen_334.webp"},{"title":"THE ILLUSTRHATOR","rt":"23m","desc":"Maaya Gets Akumatized! ","url":"https://stream.mux.com/QbOn001l6IVR00WbCv900GVWS86naJTbSms3ZyrygRXNPA.m3u8","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/images.jpeg"}],"categories":["Animation"],"rating":"4.9"},{"id":2,"title":"The Fragrent Flower Blooms With Dignity","categories":["Anime"],"cat":"Anime","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"Two schools from completely different worlds—one known for its strict, high-achieving girls, and the other filled with unruly boys. When Rintaro and Kaoruko cross paths, their genuine and sweet bond begins to break down every prejudice between them. A heartwarming story of friendship and young love. Watch The Fragrant Flower Blooms With Dignity — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_00000000cfb48211b5604e82da653a28.png?updatedAt=1797794780053","poster":"https://ik.imagekit.io/zfn2vbaph/file_00000000c2fc82118aa033609f51a71f.png?updatedAt=1797794780550","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.8"},{"id":3,"title":"Miraculous S7","categories":["Animation"],"cat":"Animation","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"The battle isn't over yet! Paris's heroes and the new Miraculous holders face tougher trials that will test both their strength and their loyalty. Packed with major twists, emotional stakes, and non-stop action, get ready for the next thrilling chapter. Watch Miraculous Season 7 — now Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/1796992292460.jpg","poster":"https://ik.imagekit.io/zfn2vbaph/file_0000000091288211a46f7af5bec3ebee.png?updatedAt=1797794781368","trailer":"","studio":"DUBFLIX","studioNote":"Home of Urdu Dubbing","cast":[],"eps":[],"rating":"4.7"},{"id":4,"title":"SECTION E","categories":["Drama"],"cat":"Drama","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"When fearless transfer student Jay-Jay lands in Section E—the wildest, most notorious boys' class in school—her life turns into total chaos! Expect rivalries, unbreakable friendships, and the start of an unexpected love story guaranteed to make you laugh and swoon. Watch Section E — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_000000000f6482119438b61bef0d2787.png?updatedAt=1797794779185","poster":"https://ik.imagekit.io/zfn2vbaph/file_000000007d308211af08d2c591ba96d1.png?updatedAt=1797794779696","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.8"},{"id":5,"title":"Miraculous World : PARIS","categories":["Animation"],"cat":"Animation","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"Heroes from a parallel universe have arrived in Paris—looking just like Ladybug and Cat Noir, except they're fighting for the wrong side! When Shadybug and Claw Noir attack, our superheroes must fight back and question what truly separates a hero from a villain. Experience full-throttle multiverse action in Miraculous World: Paris — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_000000000bf08211a3c610e49d0b18f7.png?updatedAt=1797794780694","poster":"https://ik.imagekit.io/zfn2vbaph/file_000000003140821182998a1b8f44d1eb.png?updatedAt=1797794778824","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.9"},{"id":6,"title":"Olaf Presents","categories":["Animation"],"cat":"Animation","status":"Released","plus":false,"vis":["series"],"desc":"World's funniest snowman, Olaf, steps into the spotlight to retell your favorite classic tales—his way! From Frozen and Tangled to The Little Mermaid and more, get ready for wildly hilarious, bite-sized reenactments packed with Olaf's signature charm. Laugh out loud with Olaf Presents — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/compose.webp","poster":"https://ik.imagekit.io/zfn2vbaph/IMG_20261211_174125.jpg","trailer":"https://stream.mux.com/GQowO19nbS01xFkYy25ZhVCMeGWxJukPQ1v4t9Aa02dYg.m3u8","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[{"name":"Taiyab ","char":"Olaf","ig":"https://www.instagram.com/taiyyyyyab?fqnt=MXc4NHczYTdubmVsNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000007f108211a0792ad6ca1d55ea.png"}],"eps":[{"title":"THE LITTLE MERMAID","rt":"2m","desc":"Watch Olaf As Ariel!","url":"https://stream.mux.com/gTYxjNfsECoF00NnCeWcmEdZU1a026qIrklrk5Ly6jtH00.m3u8","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214244.jpg"},{"title":"MOANA","rt":"1m","desc":"Watch Olaf As Moana! ","url":"https://stream.mux.com/XfzDK0002icVPd49b0162SzVN8wGJbLQMFQ5XfOOmUpXHs.m3u8","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214254.jpg"},{"title":"THE LION KING","rt":"2m","desc":"Watch Olaf As Mufasa!","url":"https://stream.mux.com/MZFiKwvqDzOHAB5fhsRG00vqxO7UxdRSkO01oqxu8GTU00.m3u8","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214307.jpg"},{"title":"TANGLED ","rt":"1m","desc":"watch Olaf As Rapunzel! ","url":"","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214316.jpg"},{"title":"ALLADIN","rt":"1m","desc":"Watch Olaf As Alladin! ","url":"https://pub-7c26a9e1499844988f9e1e7e61db80ca.r2.dev/master.m3u8","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214325.jpg"}],"rating":"4.6"}]}</script>
+<script id="seed" type="application/json">{"ts":1798324291661,"cats":["Anime","Drama","Animation"],"set":{"logo":"https://ik.imagekit.io/zfn2vbaph/20261221_000444.png","price":"49","acct":"Easypaisa : 0322 4116156\nAccount title: Muhammad Azeem","pass":"090110669","ig":"https://www.instagram.com/urdu_plus1?dmpr=MWlydW5vNjVmeXQyYg==","yt":"https://youtube.com/@urdu_plus?si=vzmcw33wGOww4Cpz","pin":"2580","ad":{}},"hero":[{"rating":"","newEp":true,"badge":"New Episode Released!","sid":1,"title":"Miraculous S6","desc":"Tales Of Ladybug And Cat Noir","tags":"Romance • Adventure • Comedy","img":"https://ik.imagekit.io/zfn2vbaph/1797506233379.jpg"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":2,"title":"The Fragrent Flower Blooms With Dignity ","desc":"The Love Storu Of Rintaro and Kaoruko","tags":"Romance • Comedy • Anime","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000262882119208c739970c2c05.png"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":3,"title":"Miraculous S7","desc":"Tales Of Ladybug And Cat Noir","tags":"Mystery • Romance • Adventure","img":"https://ik.imagekit.io/zfn2vbaph/1797506263024.jpg"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":4,"title":"SECTION E ","desc":"The Chaos Of Ng Section E","tags":"Comedy • Adventure • F-Drama","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000ba9c8211bf14bd36b10e9ba5.png"},{"rating":"","newEp":false,"badge":"New Episode Released!","sid":5,"title":"Miraculous World : PARIS","desc":"Tales Of Shadybug And Claw Noir ","tags":"Mystery • Adventure • Animation ","img":"https://ik.imagekit.io/zfn2vbaph/file_00000000cce882119aba001f36712868.png"},{"rating":"","newEp":true,"badge":"New Episode Released!","sid":6,"title":"Olaf Presents ","desc":"Your Favourite Narrator OLAF! ","tags":"Comedy • Animation • Adventure","img":"https://ik.imagekit.io/zfn2vbaph/IMG_20261217_161906.jpg"}],"top":[1,2,4,3,6,5,0,0,0,0],"series":[{"id":1,"title":"Miraculous S6","cat":"Animation","status":"Released","plus":false,"vis":["series"],"desc":"In Season 6 of Miraculous: Tales of Ladybug & Cat Noir, Ladybug and Cat Noir face a new Butterfly Miraculous holder—Lila Rossi—in a revamped, eco-friendly Paris while navigating deeper secrets and personal fallout after Monarch's defeat.","banner":"https://ik.imagekit.io/zfn2vbaph/1796991609377.jpg","poster":"https://ik.imagekit.io/zfn2vbaph/IMG_20261211_174229.jpg","trailer":"https://stream.mux.com/UUL01xoETeIeturoR47fW02D8bpH02U4ykNbYGTwtyGZEE.m3u8","studio":"DUBFLIX","studioNote":"Home of Urdu Dubbing","cast":[{"name":"Dhrumani ","char":"LADYBUG","ig":"https://www.instagram.com/dhrumini__18?cnvx=Zm45Z3E2dDVqNW5i","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210801.jpg"},{"name":"Ahmad Khan","char":"CAT NOIR","ig":"https://www.instagram.com/magnus_dubs?cnvx=MTdpdmFjMDc2eXM4bA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000fee881fabc43dd905371767a.png?updatedAt=1797958214738"},{"name":"Geshna ","char":"CHRYSALIS","ig":"https://www.instagram.com/geshu_dubbzz?knvt=MW1yanU1aTlxNjBtbg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Shubham","char":"RENA ROUGE","ig":"https://www.instagram.com/clone._vocalz?dmpr=emllZzVxYXJmZzNh","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210821.jpg?updatedAt=1797958196522"},{"name":"Iqra Walhani","char":"NATHALIE","ig":"https://www.instagram.com/iqa_dubbed?knvt=MTVpeWc1eHZ1OG9wYg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Harshit","char":"MONARCH","ig":"https://www.instagram.com/mr_harshit_h.a.r?lqvp=M3ZjazgwcWpwejMw","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000001ec8211af6d27f5c5e41986.png?updatedAt=1797958215016"},{"name":"Dev","char":"LUKA","ig":"https://www.instagram.com/dylax_dubs?dmpr=OTJndTRnNzYycDNm","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210811.jpg?updatedAt=1797958199985"},{"name":"Rayan","char":"PLAGG","ig":"https://www.instagram.com/ray_dubs_77?hvrq=bWlyamRmMmhlYTlx","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000045888208968d2f2a609b1c5e.png"},{"name":"Jiya","char":"TIKKI","ig":"https://www.instagram.com/__killua._.dubs?dmpr=MWRsanh0OHoyYXRiag==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Ashik","char":"THÉO BARBOT","ig":"https://www.instagram.com/ashh_dub?lqvp=MXZoaXh2cHNxeHR0dg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Muskaan","char":"TOMOE","ig":"https://www.instagram.com/uchiha_musu.143?gwpx=aGdkeDJrdTgzZzYx","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Pritam","char":"CAMILO PISTA","ig":"https://www.instagram.com/dub_with_devil?evlk=ZWU0cnc1Zm55ZXA1","photo":"https://ik.imagekit.io/zfn2vbaph/IMG_20261222_210750.jpg?updatedAt=1797958200343"},{"name":"Prem","char":"THE SCEPTER ","ig":"https://www.instagram.com/premdubb?hvrq=MXNuZ3VmOXUwem41Yw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000a7d082088ec22426e6902255.png?updatedAt=1797958214706"},{"name":"Haider","char":"JALIL","ig":"https://www.instagram.com/dubverses.3535018?knvt=MTNkcmJnMTdkaTRqbw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Noor","char":"ROSÉ","ig":"https://www.instagram.com/noorazeem_dubs?bqrl=MWpleW0yMDR1dW9ocA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Taiyab","char":"IVAN","ig":"https://www.instagram.com/taiyyyyyab?fqnt=MXc4NHczYTdubmVsNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000007f108211a0792ad6ca1d55ea.png?updatedAt=1797796510072"},{"name":"Dip ","char":"REVELATOR","ig":"https://www.instagram.com/void.amz._?bqrl=cTFxczR3eHJtYXVq","photo":"https://ik.imagekit.io/zfn2vbaph/file_0000000010108208ab8ffcd074d13d40.png?updatedAt=1797958205425"},{"name":"Divya ","char":"SABINE","ig":"https://www.instagram.com/lilyl.ovelego_dubbs?gwpx=MTlheHpxaHAyZnkwNA==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Maaya","char":"JULEKA","ig":"https://www.instagram.com/voice_by_maaya07?lqvp=MTljY3NyaWVnNnJ4Mw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Navya Sharma ","char":"MYLENÉ","ig":"https://www.instagram.com/its.navya64?dmpr=eHZjNm9zOTB3anVt","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"},{"name":"Pradeep","char":"ALIM","ig":"https://www.instagram.com/2184my_voice?cnvx=MXh1azhmOGppdXhyNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000002e688208a22f3e216bd066c2.png?updatedAt=1797958210634"},{"name":"Maahi","char":"KAGAMI","ig":"https://www.instagram.com/destinysouldubs_?hvrq=MW5vcjNsdmJ1NXhlNg==","photo":"https://ik.imagekit.io/zfn2vbaph/file_00000000e6fc821193ce2c07c78d9d1f.png?updatedAt=1797958211334"}],"eps":[{"title":"CLIMATIQUEEN","rt":"23m","desc":"Aurore Gets Akumatized! ","url":"","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/Climatiqueen_334.webp"},{"title":"THE ILLUSTRHATOR","rt":"23m","desc":"Maaya Gets Akumatized! ","url":"","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/images.jpeg"}],"categories":["Animation"],"rating":"4.9"},{"id":2,"title":"The Fragrent Flower Blooms With Dignity","categories":["Anime"],"cat":"Anime","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"Two schools from completely different worlds—one known for its strict, high-achieving girls, and the other filled with unruly boys. When Rintaro and Kaoruko cross paths, their genuine and sweet bond begins to break down every prejudice between them. A heartwarming story of friendship and young love. Watch The Fragrant Flower Blooms With Dignity — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_00000000cfb48211b5604e82da653a28.png?updatedAt=1797794780053","poster":"https://ik.imagekit.io/zfn2vbaph/file_00000000c2fc82118aa033609f51a71f.png?updatedAt=1797794780550","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.8"},{"id":3,"title":"Miraculous S7","categories":["Animation"],"cat":"Animation","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"The battle isn't over yet! Paris's heroes and the new Miraculous holders face tougher trials that will test both their strength and their loyalty. Packed with major twists, emotional stakes, and non-stop action, get ready for the next thrilling chapter. Watch Miraculous Season 7 — now Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/1796992292460.jpg","poster":"https://ik.imagekit.io/zfn2vbaph/file_0000000091288211a46f7af5bec3ebee.png?updatedAt=1797794781368","trailer":"","studio":"DUBFLIX","studioNote":"Home of Urdu Dubbing","cast":[],"eps":[],"rating":"4.7"},{"id":4,"title":"SECTION E","categories":["Drama"],"cat":"Drama","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"When fearless transfer student Jay-Jay lands in Section E—the wildest, most notorious boys' class in school—her life turns into total chaos! Expect rivalries, unbreakable friendships, and the start of an unexpected love story guaranteed to make you laugh and swoon. Watch Section E — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_000000000f6482119438b61bef0d2787.png?updatedAt=1797794779185","poster":"https://ik.imagekit.io/zfn2vbaph/file_000000007d308211af08d2c591ba96d1.png?updatedAt=1797794779696","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.8"},{"id":5,"title":"Miraculous World : PARIS","categories":["Animation"],"cat":"Animation","status":"Coming Soon","plus":false,"vis":["upcoming","series"],"desc":"Heroes from a parallel universe have arrived in Paris—looking just like Ladybug and Cat Noir, except they're fighting for the wrong side! When Shadybug and Claw Noir attack, our superheroes must fight back and question what truly separates a hero from a villain. Experience full-throttle multiverse action in Miraculous World: Paris — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/file_000000000bf08211a3c610e49d0b18f7.png?updatedAt=1797794780694","poster":"https://ik.imagekit.io/zfn2vbaph/file_000000003140821182998a1b8f44d1eb.png?updatedAt=1797794778824","trailer":"","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[],"eps":[],"rating":"4.9"},{"id":6,"title":"Olaf Presents","categories":["Animation"],"cat":"Animation","status":"Released","plus":false,"vis":["series"],"desc":"World's funniest snowman, Olaf, steps into the spotlight to retell your favorite classic tales—his way! From Frozen and Tangled to The Little Mermaid and more, get ready for wildly hilarious, bite-sized reenactments packed with Olaf's signature charm. Laugh out loud with Olaf Presents — Urdu Dubbed, exclusively on UrduPlus!","banner":"https://ik.imagekit.io/zfn2vbaph/compose.webp","poster":"https://ik.imagekit.io/zfn2vbaph/IMG_20261211_174125.jpg","trailer":"https://stream.mux.com/GQowO19nbS01xFkYy25ZhVCMeGWxJukPQ1v4t9Aa02dYg.m3u8","studio":"DUBFLIX","studioNote":"Home Of Urdu Dubbing","cast":[{"name":"Taiyab ","char":"Olaf","ig":"https://www.instagram.com/taiyyyyyab?fqnt=MXc4NHczYTdubmVsNw==","photo":"https://ik.imagekit.io/zfn2vbaph/file_000000007f108211a0792ad6ca1d55ea.png"}],"eps":[{"title":"THE LITTLE MERMAID","rt":"2m","desc":"Watch Olaf As Ariel!","url":"","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214244.jpg"},{"title":"MOANA","rt":"1m","desc":"Watch Olaf As Moana! ","url":"","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214254.jpg"},{"title":"THE LION KING","rt":"2m","desc":"Watch Olaf As Mufasa!","url":"","plus":false,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214307.jpg"},{"title":"TANGLED ","rt":"1m","desc":"watch Olaf As Rapunzel! ","url":"","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214316.jpg"},{"title":"ALLADIN","rt":"1m","desc":"Watch Olaf As Alladin! ","url":"","plus":true,"ar":"16:9","thumb":"https://ik.imagekit.io/zfn2vbaph/IMG_20261225_214325.jpg"}],"rating":"4.6"}]}</script>
 <script>
 
 const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1276,7 +1370,7 @@ const I18N={
     m_acct:'Account & Settings',m_sub:'Subscription / Plus',m_sub_act:'Plus Status (Active)',m_browse:'Browse Series',m_wl:'Saved Watchlist',
     m_chg_pic:'Change Photo',m_rm_pic:'Remove Photo',m_copy_name:'Copy Name',
     sub_badge:'Urdu Plus VIP',sub_active:'Active Lifetime',sub_free:'Free Plan',sub_note:'One-time payment • Lifetime access • Zero renewals',
-    perk1:'Exclusive Plus Series',perk2:'Ad-Free Player Lock',perk3:'HD & Priority Streaming',perk4:'Behind-The-Scenes',
+    perk1:'Exclusive Plus Series',perk2:'Ad-Free Player Lock',perk3:'1080p HD (Instant Switch)',perk4:'Behind-The-Scenes',
     sub_active_t:'Your Lifetime Plus Access is Active!',sub_active_d:'All Plus-exclusive series and ad-free playback are unlocked on this device.',
     pay_acct:'Payment Account',copy:'Copy',
     step1:'Send {p} PKR to the Easypaisa / account number shown above.',
@@ -1284,14 +1378,14 @@ const I18N={
     step3:'Enter the activation password below to unlock Lifetime Plus instantly.',
     pw_ph:'Enter activation password',activate:'Activate Lifetime Plus',
     cmp_title:'Plan Comparison',cmp_feat:'Feature',cmp_free:'Free',cmp_plus:'Plus',
-    cmp_r1:'Urdu Dubbed Series',cmp_r2:'Plus Exclusive Shows',cmp_r3:'Skip Player Ad Lock',cmp_r4:'Skip Smart Link Pop',cmp_r5:'One-Time Payment',
+    cmp_r1:'Urdu Dubbed Series',cmp_r2:'Plus Exclusive Shows',cmp_r3:'Skip Player Ad Lock',cmp_r4:'Skip Smart Link Pop',cmp_r5:'One-Time Payment',cmp_r6:'Video Quality',
     ac_plus_m:'Plus Member — Lifetime',ac_free_m:'Free Viewer',ac_saved:'Saved',ac_watched:'Watched',ac_plan:'Plan',
     sub_status:'Subscription Status',ac_active_st:'Active — Lifetime Plus',ac_free_st:'Free Plan',view_plan:'View Plan',upgrade:'Upgrade to Plus',
     sec_prof:'Profile & Display',sec_play:'Playback Settings',sec_app:'Appearance & Animations',sec_wl:'Saved Watchlist',sec_priv:'Privacy & Data',
     s_name:'Display Name',s_name_d:'Shown on your profile header',
     s_bio:'Status Bio',s_bio_d:'Short line under your name',
     s_lang:'App Language',s_lang_d:'Changes UI text across the whole app',
-    s_qual:'Default Video Quality',s_qual_d:'Applied live in episode player',
+    s_qual:'Default Video Quality',s_qual_d:'360p (Free) or 1080p (Plus Members)',
     s_spd:'Default Playback Speed',s_spd_d:'Applied directly to video playback',
     s_auto:'Autoplay Next Episode',s_auto_d:'Plays next episode automatically when finished',
     s_pos:'Remember Watch Position',s_pos_d:'Saves & resumes your exact second',
@@ -1322,7 +1416,7 @@ const I18N={
     m_acct:'اکاؤنٹ اور سیٹنگز',m_sub:'سبسکرپشن / پلس',m_sub_act:'پلس اسٹیٹس (فعال)',m_browse:'سیریز دیکھیں',m_wl:'محفوظ واچ لسٹ',
     m_chg_pic:'تصویر بدلیں',m_rm_pic:'تصویر ہٹائیں',m_copy_name:'نام کاپی کریں',
     sub_badge:'اردو پلس وی آئی پی',sub_active:'لائف ٹائم فعال',sub_free:'فری پلان',sub_note:'ایک بار ادائیگی • لائف ٹائم رسائی • کوئی تجدید نہیں',
-    perk1:'خصوصی پلس سیریز',perk2:'ایڈ فری پلیئر لاک',perk3:'ایچ ڈی اسٹریمنگ',perk4:'بی ٹی ایس مواد',
+    perk1:'خصوصی پلس سیریز',perk2:'ایڈ فری پلیئر لاک',perk3:'1080p ایچ ڈی (فوری سوئچ)',perk4:'بی ٹی ایس مواد',
     sub_active_t:'آپ کی لائف ٹائم پلس رسائی فعال ہے!',sub_active_d:'تمام پلس سیریز اور ایڈ فری پلے بیک اس ڈیوائس پر ان لاک ہیں۔',
     pay_acct:'ادائیگی اکاؤنٹ',copy:'کاپی',
     step1:'اوپر دیے گئے ایزی پیسہ / اکاؤنٹ نمبر پر {p} روپے بھیجیں۔',
@@ -1330,14 +1424,14 @@ const I18N={
     step3:'لائف ٹائم پلس فوری ان لاک کرنے کے لیے نیچے پاس ورڈ درج کریں۔',
     pw_ph:'ایکٹیویشن پاس ورڈ درج کریں',activate:'لائف ٹائم پلس فعال کریں',
     cmp_title:'پلان کا موازنہ',cmp_feat:'خصوصیت',cmp_free:'فری',cmp_plus:'پلس',
-    cmp_r1:'اردو ڈبڈ سیریز',cmp_r2:'پلس خصوصی شوز',cmp_r3:'پلیئر ایڈ لاک ختم',cmp_r4:'اسمارٹ لنک ختم',cmp_r5:'ایک بار ادائیگی',
+    cmp_r1:'اردو ڈبڈ سیریز',cmp_r2:'پلس خصوصی شوز',cmp_r3:'پلیئر ایڈ لاک ختم',cmp_r4:'اسمارٹ لنک ختم',cmp_r5:'ایک بار ادائیگی',cmp_r6:'ویڈیو کوالٹی',
     ac_plus_m:'پلس ممبر — لائف ٹائم',ac_free_m:'فری ناظر',ac_saved:'محفوظ',ac_watched:'دیکھا گیا',ac_plan:'پلان',
     sub_status:'سبسکرپشن اسٹیٹس',ac_active_st:'فعال — لائف ٹائم پلس',ac_free_st:'فری پلان',view_plan:'پلان دیکھیں',upgrade:'پلس حاصل کریں',
     sec_prof:'پروفائل اور ڈسپلے',sec_play:'پلے بیک سیٹنگز',sec_app:'ظاہری شکل اور اینیمیشنز',sec_wl:'محفوظ واچ لسٹ',sec_priv:'پرائیویسی اور ڈیٹا',
     s_name:'ڈسپلے نام',s_name_d:'آپ کی پروفائل پر دکھایا جائے گا',
     s_bio:'اسٹیٹس بائیو',s_bio_d:'آپ کے نام کے نیچے مختصر جملہ',
     s_lang:'ایپ کی زبان',s_lang_d:'پوری ایپ کا متن فوری بدلتا ہے',
-    s_qual:'ڈیفالٹ ویڈیو کوالٹی',s_qual_d:'پلیئر میں براہ راست لاگو ہوتی ہے',
+    s_qual:'ڈیفالٹ ویڈیو کوالٹی',s_qual_d:'360p (فری) یا 1080p (پلس ممبرز)',
     s_spd:'ڈیفالٹ پلے بیک اسپیڈ',s_spd_d:'ویڈیو کی رفتار پر فوراً لاگو ہوتی ہے',
     s_auto:'اگلی قسط آٹو پلے',s_auto_d:'قسط ختم ہونے پر اگلی قسط خود چلے',
     s_pos:'واچ پوزیشن یاد رکھیں',s_pos_d:'ویڈیو وہیں سے شروع ہو جہاں چھوڑی تھی',
@@ -1368,7 +1462,7 @@ const I18N={
     m_acct:'Account aur Settings',m_sub:'Subscription / Plus',m_sub_act:'Plus Status (Active)',m_browse:'Series Dekhein',m_wl:'Saved Watchlist',
     m_chg_pic:'Photo Badlein',m_rm_pic:'Photo Hatayein',m_copy_name:'Naam Copy Karein',
     sub_badge:'Urdu Plus VIP',sub_active:'Lifetime Active',sub_free:'Free Plan',sub_note:'Ek bar payment • Lifetime access • Koi renewal nahi',
-    perk1:'Exclusive Plus Series',perk2:'Ad-Free Player Lock',perk3:'HD Streaming',perk4:'Behind-The-Scenes',
+    perk1:'Exclusive Plus Series',perk2:'Ad-Free Player Lock',perk3:'1080p HD (Foran Switch)',perk4:'Behind-The-Scenes',
     sub_active_t:'Aap ki Lifetime Plus access active hai!',sub_active_d:'Tamam Plus series aur ad-free playback is device par unlock hain.',
     pay_acct:'Payment Account',copy:'Copy',
     step1:'Upar diye gaye Easypaisa / account number par {p} PKR bhejein.',
@@ -1376,14 +1470,14 @@ const I18N={
     step3:'Lifetime Plus foran unlock karne ke liye neeche password likhein.',
     pw_ph:'Activation password likhein',activate:'Lifetime Plus Activate Karein',
     cmp_title:'Plan Muwazna',cmp_feat:'Feature',cmp_free:'Free',cmp_plus:'Plus',
-    cmp_r1:'Urdu Dubbed Series',cmp_r2:'Plus Exclusive Shows',cmp_r3:'Player Ad Lock Khatam',cmp_r4:'Smart Link Khatam',cmp_r5:'Ek Bar Payment',
+    cmp_r1:'Urdu Dubbed Series',cmp_r2:'Plus Exclusive Shows',cmp_r3:'Player Ad Lock Khatam',cmp_r4:'Smart Link Khatam',cmp_r5:'Ek Bar Payment',cmp_r6:'Video Quality',
     ac_plus_m:'Plus Member — Lifetime',ac_free_m:'Free Viewer',ac_saved:'Saved',ac_watched:'Dekha Gaya',ac_plan:'Plan',
     sub_status:'Subscription Status',ac_active_st:'Active — Lifetime Plus',ac_free_st:'Free Plan',view_plan:'Plan Dekhein',upgrade:'Plus Upgrade Karein',
     sec_prof:'Profile aur Display',sec_play:'Playback Settings',sec_app:'Look aur Animations',sec_wl:'Saved Watchlist',sec_priv:'Privacy aur Data',
     s_name:'Display Name',s_name_d:'Aap ki profile par dikhega',
     s_bio:'Status Bio',s_bio_d:'Naam ke neeche choti line',
     s_lang:'App Language',s_lang_d:'Poori app ka text foran badalta hai',
-    s_qual:'Default Video Quality',s_qual_d:'Episode player mein foran apply hoti hai',
+    s_qual:'Default Video Quality',s_qual_d:'360p (Free) ya 1080p (Plus Members)',
     s_spd:'Default Playback Speed',s_spd_d:'Video ki speed par direct apply hoti hai',
     s_auto:'Agli Qist Autoplay',s_auto_d:'Episode khatam hone par agli khud chalay',
     s_pos:'Watch Position Yaad Rakhein',s_pos_d:'Jahan chora tha wahin se shuru ho',
@@ -1410,7 +1504,7 @@ const t=(k,vars)=>{
 };
 const stLbl=st=>st==='Coming Soon'?t('coming_soon'):st==='Upcoming'?t('upcoming'):t('released');
 const fmtSec=sec=>{sec=Math.max(0,Math.floor(sec||0));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`};
-const DEFAULT_PREFS={lang:'English',quality:'Auto',autoplay:true,rememberPos:true,speed:'1.0x',glow:true,spotlight:true,reducedMotion:false,compact:false,bio:'Urdu Plus Viewer'};
+const DEFAULT_PREFS={lang:'English',quality:'360p',autoplay:true,rememberPos:true,speed:'1.0x',glow:true,spotlight:true,reducedMotion:false,compact:false,bio:'Urdu Plus Viewer'};
 
 function demo(){
   return{
@@ -1435,12 +1529,21 @@ function load(){
   U0.history=Array.isArray(U0.history)?U0.history:[];
   U0.searches=Array.isArray(U0.searches)?U0.searches:[];
   U0.positions=U0.positions&&typeof U0.positions==='object'?U0.positions:{};
+  U0.plusUsers=U0.plusUsers&&typeof U0.plusUsers==='object'?U0.plusUsers:{};
+  U0.prefs.quality=String(U0.prefs.quality||'').startsWith('1080')?'1080p':'360p';
+  if(!U0.plus) U0.prefs.quality='360p';
   S.cats=(Array.isArray(S.cats)?S.cats:[]).map(c=>String(c||'').trim()).filter((v,i,a)=>v&&a.indexOf(v)===i);
   S.series.forEach((s,idx)=>{
     const rawCats=Array.isArray(s.categories)&&s.categories.length?s.categories:(s.cat?[s.cat]:[]);
     s.categories=rawCats.map(c=>String(c||'').trim()).filter((v,i,a)=>v&&a.indexOf(v)===i);
     s.cat=s.categories[0]||'';
     if(!s.rating) s.rating=['4.9','4.8','4.7','4.8','4.9','4.6'][idx%6];
+    s.eps=(Array.isArray(s.eps)?s.eps:[]).map(ep=>{
+      const legacy=String(ep.url||'').trim();
+      const u360=String(ep.url360!==undefined?ep.url360:legacy).trim();
+      const u1080=String(ep.url1080||'').trim();
+      return Object.assign({},ep,{url360:u360,url1080:u1080,url:u360||legacy});
+    });
   });
   S.hero=(Array.isArray(S.hero)?S.hero:[]).map(h=>Object.assign({rating:'',newEp:false,badge:'New Episode Released!'},h));
   S.set.ad=S.set.ad||{};
@@ -1525,6 +1628,23 @@ const HLS_MAP=new WeakMap();
 const HLS_ACTIVE=[];
 let VP_HLS_LEVELS=[];
 let VP_HLS_SELECTED=-1;
+const normQual=qv=>String(qv||'').startsWith('1080')?'1080p':'360p';
+const epUrl360=ep=>normalizeStreamUrl((ep&&(ep.url360!==undefined?ep.url360:ep.url))||'');
+const epUrl1080=ep=>normalizeStreamUrl((ep&&ep.url1080)||'');
+const epHas1080=ep=>!!epUrl1080(ep);
+const epHas360=ep=>!!epUrl360(ep);
+function resolveEpUrl(ep,requestedQ){
+  const qChoice=normQual(requestedQ);
+  const u360=epUrl360(ep);
+  const u1080=epUrl1080(ep);
+  if(qChoice==='1080p'&&U0.plus){
+    if(u1080)return{url:u1080,actualQ:'1080p',missing1080:false};
+    return{url:u360,actualQ:'360p',missing1080:true};
+  }
+  if(u360)return{url:u360,actualQ:'360p',missing1080:!u1080};
+  if(u1080&&U0.plus)return{url:u1080,actualQ:'1080p',missing1080:false};
+  return{url:'',actualQ:'360p',missing1080:!u1080};
+}
 function normalizeStreamUrl(u){
   u=String(u||'').trim();
   if(/stream\.mux\.com\/[\w-]+$/.test(u))u+='.m3u8';
@@ -1742,6 +1862,7 @@ function shell(){
       </div>
       <div class="hdr-right" id="hdr-r"></div>
     </header>
+    <div id="search-fade" onclick="closeSearchHist()"></div>
     <main id="main"></main>
     <button id="top-btn" type="button" aria-label="Scroll to top" onclick="scrollTo({top:0,behavior:'smooth'})">${IC.arrowU}</button>
     <nav class="dock" aria-label="Primary navigation">
@@ -1845,10 +1966,14 @@ function renderSearchHist(){
 function openSearchHist(){
   closeMenu();
   histOpen=true;
+  document.body.classList.add('search-focus');
+  const sf=$('#search-fade');if(sf)sf.classList.add('show');
   renderSearchHist();
 }
 function closeSearchHist(){
   histOpen=false;
+  document.body.classList.remove('search-focus');
+  const sf=$('#search-fade');if(sf)sf.classList.remove('show');
   const box=$('#s-hist');if(box)box.classList.remove('show');
 }
 function pickSearchHist(term){
@@ -1928,9 +2053,9 @@ function trl(id){
 function ply(id,i){
   const s=SR(id);if(!s||!s.eps[i])return;
   if((s.plus||s.eps[i].plus)&&!U0.plus)return lock();
-  U0.history=U0.history.filter(x=>x.id!=id);
-  U0.history.unshift({id,ep:i,ts:Date.now()});
-  U0.history=U0.history.slice(0,20);
+  U0.history=U0.history.filter(x=>!(x.id==id&&x.ep==i));
+  U0.history.unshift({id:+id,ep:+i,ts:Date.now()});
+  U0.history=U0.history.slice(0,50);
   su();
   V={v:'player',id,ep:i,from:V.from};
   setHash(routeHash('player',id,i),false);
@@ -1962,7 +2087,8 @@ const soc=()=>`<div class="soc"><a class="spot soc-ig" href="${e(S.set.ig)}" tar
 
 /* ---------- VIEWS ---------- */
 function home(){
-  const hs_=S.hero.map(h=>({h,s:SR(h.sid)})).filter(x=>x.s);
+  const rawHero_=S.hero.map(h=>({h,s:SR(h.sid)})).filter(x=>x.s);
+  const hs_=[...rawHero_.filter(x=>x.h&&x.h.newEp),...rawHero_.filter(x=>!(x.h&&x.h.newEp))];
   const nonEmptyCats=S.cats.map(c=>String(c||'').trim()).filter((v,i,a)=>v&&a.indexOf(v)===i).map(c=>({c,l:S.series.filter(s=>hasCat(s,c))})).filter(x=>x.l.length);
   const cycleAds=['b46860','b72890','b300250','b32050','b160300'];
 
@@ -2094,11 +2220,17 @@ function subV(){
           <div class="perk"><i>${IC.check}</i><span>${e(t('perk3'))}</span></div>
           <div class="perk"><i>${IC.check}</i><span>${e(t('perk4'))}</span></div>
         </div>
-        ${U0.plus?`
+        ${U0.plus&&fbUser()?`
           <div class="card" style="border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.09);text-align:center;margin:10px 0 0;position:relative;z-index:1">
             <div class="plus-ic" style="margin:0 auto;width:36px;height:36px">${IC.crown}</div>
             <b style="color:#4ade80;font-size:15.5px;display:block;margin-top:6px">${e(t('sub_active_t'))}</b>
-            <p class="mu" style="margin-top:4px">${e(t('sub_active_d'))}</p>
+            <p class="mu" style="margin-top:4px">${e(t('sub_active_d'))} Instant 360p ↔ 1080p switching keeps your exact video timeline.</p>
+          </div>
+        `:!fbUser()?`
+          <div class="auth-req-box" style="position:relative;z-index:1">
+            <b>Sign In Required to Activate Plus</b>
+            <p>Please sign in or create an account first so your Lifetime Plus membership, 1080p Full HD streaming, and instant timeline quality switching stay linked to your account.</p>
+            <button class="btn tap" type="button" onclick="go('acct')">${IC.key}<span>Login / Sign Up First</span></button>
           </div>
         `:`
           <div style="margin-top:14px;position:relative;z-index:1">
@@ -2126,6 +2258,7 @@ function subV(){
           <tr><td>${e(t('cmp_r2'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
           <tr><td>${e(t('cmp_r3'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
           <tr><td>${e(t('cmp_r4'))}</td><td style="color:var(--mu)">—</td><td style="color:#4ade80">${IC.check}</td></tr>
+          <tr><td>${e(t('cmp_r6'))}</td><td style="font-weight:600">360p (Free)</td><td style="color:var(--go);font-weight:700">360p &amp; 1080p HD</td></tr>
           <tr><td>${e(t('cmp_r5'))}</td><td>0 PKR</td><td style="color:var(--go);font-weight:700">${e(st.price)} PKR</td></tr>
         </tbody>
       </table>
@@ -2139,10 +2272,22 @@ function subV(){
 }
 
 function act(){
+  const u=fbUser();
+  if(!u){
+    toast('Please sign in / login first to activate Plus');
+    go('acct');
+    return;
+  }
   const inp=$('#pw');
   if(!inp)return;
   if(inp.value===S.set.pass){
-    U0.plus=true;SBn.forEach(n=>n.remove());SBn=[];su();hdr();toast('Plus activated. All ads removed — Enjoy!');render(true);
+    U0.plus=true;
+    U0.plusUsers=U0.plusUsers||{};
+    const uk=String(u.uid||u.email||'').toLowerCase();
+    if(uk)U0.plusUsers[uk]=true;
+    SBn.forEach(n=>n.remove());SBn=[];su();hdr();
+    toast('Plus activated! 1080p HD & ad-free unlocked.');
+    render(true);
   }else toast('Wrong activation password');
 }
 
@@ -2168,9 +2313,15 @@ const fbUser=()=>{const fb=getFb();return fb&&fb.user?fb.user:null};
 
 window.onUPAuthChange=function(u){
   if(!isAdminUser(u)) adminOK=false;
+  U0.plusUsers=U0.plusUsers&&typeof U0.plusUsers==='object'?U0.plusUsers:{};
   if(u){
     U0.uid=u.uid;
     U0.email=u.email||'';
+    const uk=String(u.uid||u.email||'').toLowerCase();
+    if(U0.plusUsers[uk]) U0.plus=true;
+    else if(U0.plus && Object.keys(U0.plusUsers).length===0){ U0.plusUsers[uk]=true; }
+    else U0.plus=false;
+    if(!U0.plus&&U0.prefs) U0.prefs.quality='360p';
     if(u.displayName) U0.name=u.displayName;
     else if(!U0.name||U0.name==='Guest') U0.name=(u.email||'User').split('@')[0];
     if(u.photoURL&&!U0.pic) U0.pic=u.photoURL;
@@ -2178,11 +2329,13 @@ window.onUPAuthChange=function(u){
   }else{
     U0.uid='';
     U0.email='';
+    U0.plus=false;
+    if(U0.prefs) U0.prefs.quality='360p';
     adminOK=false;
     su();
   }
   hdr();
-  if(V.v==='acct'||V.v==='admin') render(true);
+  if(V.v==='acct'||V.v==='admin'||V.v==='sub'||V.v==='player') render(true);
 };
 
 function setAuthMode(m){
@@ -2370,8 +2523,9 @@ function acct(){
       <div class="set-group rev">
         <div class="set-row">
           <div class="sr-left"><span class="sr-ic">${IC.hd}</span><div><div class="sr-t">${e(t('s_qual'))}</div><div class="sr-d">${e(t('s_qual_d'))}</div></div></div>
-          <select onchange="setPref('quality',this.value)">
-            ${['Auto','1080p HD','720p','480p'].map(x=>`<option ${p.quality===x?'selected':''}>${x}</option>`).join('')}
+          <select onchange="if(this.value==='1080p'&&!U0.plus){this.value='360p';lock();return;}setPref('quality',this.value,true)">
+            <option value="360p" ${normQual(p.quality)==='360p'?'selected':''}>360p (Free)</option>
+            <option value="1080p" ${normQual(p.quality)==='1080p'&&U0.plus?'selected':''}>1080p (Plus Members)</option>
           </select>
         </div>
         <div class="set-row">
@@ -2484,10 +2638,10 @@ function detail(s){
               <img src="${im(x.thumb||s.banner,'Ep '+(i+1),320,180)}" style="width:100%;height:100%;object-fit:cover" alt="">
               ${(s.plus||x.plus)?PLUS_BADGE():''}
             </div>
-            <div>
-              <b>${i+1}. ${e(x.title)}</b>
+            <div class="ep-info">
+              <b class="ep-title">${i+1}. ${e(x.title)}</b>
               <p class="mu">${e(x.rt)}</p>
-              <p class="mu" style="margin-top:3px">${e(x.desc)}</p>
+              <p class="mu ep-desc">${e(x.desc)}</p>
             </div>
           </div>
         `).join(''):`<p class="mu">${e(t('no_eps'))}</p>`}
@@ -2591,31 +2745,41 @@ function vpToggleZoomH(ev){
   toast(VP_STATE.zoomH?'Horizontal Zoom On':'Horizontal Zoom Off');
   vpShowControls(true);
 }
+let VP_ACTIVE_Q='360p';
+function vpCurrentEp(){
+  const s=SR(V.id);
+  return (s&&s.eps&&s.eps[V.ep])?s.eps[V.ep]:null;
+}
 function vpCurrentQualityLabel(){
-  const p=U0.prefs||DEFAULT_PREFS;
-  if(VP_HLS_LEVELS.length){
-    if(VP_HLS_SELECTED===-1)return'Auto';
-    const found=VP_HLS_LEVELS.find(lv=>lv.index===VP_HLS_SELECTED);
-    if(found)return found.label;
-  }
-  return p.quality||'Auto';
+  const ep=vpCurrentEp();
+  const res=resolveEpUrl(ep,VP_ACTIVE_Q||((U0.prefs||DEFAULT_PREFS).quality));
+  return res.actualQ==='1080p'?'1080p':'360p';
+}
+function vpSyncQualityBadge(){
+  const b=$('#vp-q-badge');
+  if(!b)return;
+  const qLbl=vpCurrentQualityLabel();
+  b.textContent=qLbl==='1080p'?'1080p HD':'360p';
+  b.classList.toggle('hd',qLbl==='1080p');
 }
 function vpRenderSettings(){
   const m=$('#vp-settings');if(!m)return;
   const p=U0.prefs||DEFAULT_PREFS;
+  const ep=vpCurrentEp();
+  const has1080=epHas1080(ep);
+  const activeQ=vpCurrentQualityLabel();
   if(VP_STATE.setTab==='quality'){
-    if(VP_HLS_LEVELS.length){
-      m.innerHTML=`
-        <button type="button" class="vp-sub-head" onclick="vpSetTab('main',event)">${IC.chevL}<span>Quality</span></button>
-        <button type="button" class="vp-sub-item ${VP_HLS_SELECTED===-1?'on':''}" onclick="vpSetHlsLevel(-1,'Auto',event)"><span>Auto</span>${VP_HLS_SELECTED===-1?IC.check:''}</button>
-        ${VP_HLS_LEVELS.map(lv=>`<button type="button" class="vp-sub-item ${VP_HLS_SELECTED===lv.index?'on':''}" onclick="vpSetHlsLevel(${lv.index},'${e(lv.label)}',event)"><span>${e(lv.label)}</span>${VP_HLS_SELECTED===lv.index?IC.check:''}</button>`).join('')}
-      `;
-    }else{
-      m.innerHTML=`
-        <button type="button" class="vp-sub-head" onclick="vpSetTab('main',event)">${IC.chevL}<span>Quality</span></button>
-        ${['Auto','1080p HD','720p','480p'].map(qv=>`<button type="button" class="vp-sub-item ${p.quality===qv?'on':''}" onclick="vpSetQuality('${qv}',event)"><span>${e(qv)}</span>${p.quality===qv?IC.check:''}</button>`).join('')}
-      `;
-    }
+    m.innerHTML=`
+      <button type="button" class="vp-sub-head" onclick="vpSetTab('main',event)">${IC.chevL}<span>Quality</span></button>
+      <button type="button" class="vp-sub-item ${activeQ==='360p'?'on':''}" onclick="vpSetQuality('360p',event)">
+        <span style="display:inline-flex;align-items:center;gap:6px">360p <span class="vp-q-pill free">Free</span></span>
+        ${activeQ==='360p'?IC.check:''}
+      </button>
+      <button type="button" class="vp-sub-item ${activeQ==='1080p'?'on':''}" onclick="vpSetQuality('1080p',event)">
+        <span style="display:inline-flex;align-items:center;gap:6px">1080p ${!has1080?`<span class="vp-q-pill na">N/A</span>`:`<span class="vp-q-pill plus">Plus</span>`}</span>
+        ${activeQ==='1080p'?IC.check:''}
+      </button>
+    `;
   }else if(VP_STATE.setTab==='speed'){
     m.innerHTML=`
       <button type="button" class="vp-sub-head" onclick="vpSetTab('main',event)">${IC.chevL}<span>Speed</span></button>
@@ -2669,11 +2833,71 @@ function vpSetHlsLevel(levelIndex,label,ev){
 }
 function vpSetQuality(qVal,ev){
   if(ev)ev.stopPropagation();
-  setPref('quality',qVal,false);
+  const targetQ=normQual(qVal);
+  const ep=vpCurrentEp();
+  if(!ep)return;
+  if(targetQ==='1080p'&&!U0.plus){
+    VP_STATE.setOpen=false;VP_STATE.setTab='main';
+    const m=$('#vp-settings');if(m)m.classList.remove('open');
+    const sb=$('#vp-set-btn');if(sb)sb.classList.remove('on');
+    lock();
+    return;
+  }
+  if(targetQ==='1080p'&&!epHas1080(ep)){
+    toast('1080p is not available for this episode — playing in 360p');
+    VP_STATE.setOpen=false;VP_STATE.setTab='main';
+    const m=$('#vp-settings');if(m)m.classList.remove('open');
+    const sb=$('#vp-set-btn');if(sb)sb.classList.remove('on');
+    vpRenderSettings();
+    return;
+  }
+  const prevRes=resolveEpUrl(ep,VP_ACTIVE_Q);
+  const nextRes=resolveEpUrl(ep,targetQ);
+  U0.prefs=Object.assign({},DEFAULT_PREFS,U0.prefs||{});
+  U0.prefs.quality=nextRes.actualQ;
+  su();
+  VP_ACTIVE_Q=nextRes.actualQ;
+  vpSyncQualityBadge();
   const vid=$('#vp-vid');
-  if(vid)applyHlsQualityByLabel(vid,qVal);
+  if(prevRes.url!==nextRes.url){
+    const targetTime=vid?(vid.currentTime||0):0;
+    const wasPlaying=vid?!vid.paused:true;
+    const rate=vid?(vid.playbackRate||parseFloat(U0.prefs.speed)||1):(parseFloat(U0.prefs.speed)||1);
+    const nextDirect=isDirectVideo(nextRes.url,ep.format);
+    if(vid&&nextDirect){
+      let restored=false;
+      const restoreTimeline=()=>{
+        if(restored)return;
+        restored=true;
+        try{if(targetTime>0)vid.currentTime=targetTime;}catch(x){}
+        try{vid.playbackRate=rate;}catch(x){}
+        if(wasPlaying)vid.play().catch(()=>{});
+        vpSyncUI();
+      };
+      vid.addEventListener('loadedmetadata',restoreTimeline,{once:true});
+      vid.addEventListener('canplay',restoreTimeline,{once:true});
+      attachVideoSource(vid,nextRes.url,{
+        format:ep.format||'',
+        autoplay:wasPlaying,
+        onReady:h=>{
+          VP_HLS_LEVELS=getHlsLevelOptions(h);
+          VP_HLS_SELECTED=h.currentLevel;
+          restoreTimeline();
+          vpRenderSettings();
+        },
+        onError:msg=>toast(msg)
+      });
+    }else{
+      const key=V.id+'_'+V.ep;
+      if(targetTime>0){U0.positions[key]=Math.floor(targetTime);su();}
+      paintMain(true);
+    }
+  }
+  VP_STATE.setOpen=false;VP_STATE.setTab='main';
+  const m=$('#vp-settings');if(m)m.classList.remove('open');
+  const sb=$('#vp-set-btn');if(sb)sb.classList.remove('on');
   vpRenderSettings();
-  toast('Quality: '+qVal);
+  toast(nextRes.actualQ==='1080p'?'Switched to 1080p HD (Plus)':'Switched to 360p (Free)');
 }
 function vpSetSpeed(spVal,ev){
   if(ev)ev.stopPropagation();
@@ -2756,9 +2980,11 @@ function wirePlayer(s,epIdx){
     if(p.autoplay&&s.eps[epIdx+1]){ply(s.id,epIdx+1)}
     else vpSyncUI();
   });
-  attachVideoSource(vid,ep.url||'',{
+  const res=resolveEpUrl(ep,p.quality);
+  VP_ACTIVE_Q=res.actualQ;
+  vpSyncQualityBadge();
+  attachVideoSource(vid,res.url||'',{
     format:ep.format||'',
-    quality:p.quality||'Auto',
     autoplay:false,
     onReady:h=>{
       VP_HLS_LEVELS=getHlsLevelOptions(h);
@@ -2784,7 +3010,10 @@ function wirePlayer(s,epIdx){
 
 function player(s){
   const x=s.eps[V.ep],on=lkOn(),lk=on&&!unl(),p=U0.prefs||DEFAULT_PREFS,key=s.id+'_'+V.ep,savedPos=p.rememberPos?(U0.positions[key]||0):0;
-  const u=normalizeStreamUrl(x.url||'');
+  const res=resolveEpUrl(x,p.quality);
+  VP_ACTIVE_Q=res.actualQ;
+  const u=res.url;
+  const has1080=epHas1080(x);
   const direct=isDirectVideo(u,x.format);
   const mediaHTML=direct
     ?`<video id="vp-vid" data-src="${e(u)}" data-format="${e(x.format||'')}" playsinline></video>`
@@ -2794,6 +3023,7 @@ function player(s){
     <div class="pbar">
       <button class="ghost sm tap" style="margin:0" onclick="back()">${IC.chevL}<span>${e(t('series_back'))}</span></button>
       <b>${e(s.title)} · ${e(x.title)}</b>
+      <span id="vp-q-badge" class="vp-q-badge ${res.actualQ==='1080p'?'hd':''}">${res.actualQ==='1080p'?'1080p HD':'360p'}</span>
     </div>
     ${lk?`
       <div class="card lk">
@@ -2841,6 +3071,8 @@ function player(s){
         <div class="vp-ext-bar">
           <div class="vp-grp">
             <button type="button" class="ghost sm tap" id="vp-zoom-btn" style="margin:0" onclick="vpToggleZoomH(event)">${IC.zoomH}<span>Zoom</span></button>
+            <button type="button" class="ghost sm tap ${res.actualQ==='360p'?'on':''}" style="margin:0" onclick="vpSetQuality('360p',event)"><span>360p</span></button>
+            <button type="button" class="ghost sm tap ${res.actualQ==='1080p'?'on':''}" style="margin:0" onclick="vpSetQuality('1080p',event)"><span>1080p ${has1080?'(Plus)':'(N/A)'}</span></button>
           </div>
           <div class="vp-grp">
             <button type="button" class="ghost sm tap" style="margin:0" onclick="vpToggleLock(event)">${IC.lock}<span>Lock</span></button>
@@ -2848,6 +3080,7 @@ function player(s){
           </div>
         </div>
       `:''}
+      ${!has1080?`<div class="vp-q-na">${IC.hd}<span><b>1080p Not Available</b> — This episode currently streams in 360p only.</span></div>`:''}
       ${savedPos>5&&direct?`<div class="p-resume"><span>${IC.clock} ${e(t('resumed'))} <b>${fmtSec(savedPos)}</b></span><button class="ghost sm" style="margin:0;padding:4px 9px" onclick="delete U0.positions['${key}'];su();const v=$('#vp-vid');if(v)v.currentTime=0;render(true)">${e(t('start_over'))}</button></div>`:''}
     `}
     ${NAT()}
@@ -2957,7 +3190,7 @@ function adm(){
   <h3>Series manager</h3><div class="card"><label>Editing<select onchange="V.ai=+this.value;ad()">${S.series.map((x,k)=>`<option value=${k} ${k==i?'selected':''}>${e(x.title)}</option>`).join('')}</select></label>${bt('+ New series',`S.series.push({id:Math.max(0,...S.series.map(x=>x.id))+1,title:'New Series',rating:'4.8',categories:S.cats[0]?[S.cats[0]]:[],cat:S.cats[0]||'',status:'Upcoming',plus:false,vis:['upcoming'],desc:'',banner:'',poster:'',trailer:'',studio:'',studioNote:'',cast:[],eps:[]});V.ai=S.series.length-1;sv()`)}</div>
   ${s?`<div class="card">${fi('Title',p+'.title')}${fi('Rating (e.g. 4.8)',p+'.rating')}${ft('Description',p+'.desc')}<label>Categories (tick one or more)</label>${S.cats.map((c,k)=>`<label class=ck><input type=checkbox ${hasCat(s,c)?'checked':''} onchange="CT(${i},${k},this.checked)">${e(String(c||'').trim())}</label>`).join('')}${fs('Status',p+'.status',['Released','Coming Soon','Upcoming'].map(c=>[c,c]))}<label>Show on</label><label class=ck><input type=checkbox ${s.vis.includes('series')?'checked':''} onchange="VT(${i},'series',this.checked)">Series page</label><label class=ck><input type=checkbox ${s.vis.includes('upcoming')?'checked':''} onchange="VT(${i},'upcoming',this.checked)">Upcoming page</label>${fc('Plus Member exclusive',p+'.plus')}${ff('Banner 16:9 (image link)',p+'.banner')}${ff('Poster 2:3 (image link)',p+'.poster')}${fi('Trailer video link',p+'.trailer')}${fi('Dubbing studio name',p+'.studio')}${ft('Studio credits / notes',p+'.studioNote')}<button class="ghost sm" style="border-color:var(--bd-r)" onclick="confirmDelSeries(${i})">Delete series</button></div>
   <h3>Cast & crew</h3>${s.cast.map((c,j)=>`<div class="card">${fi('Artist name (shown as @Name)',p+'.cast.'+j+'.name')}${fi('Character dubbed',p+'.cast.'+j+'.char')}${fi('Handle redirect URL (hidden on site)',p+'.cast.'+j+'.ig')}${ff('Artist photo (image link)',p+'.cast.'+j+'.photo')}${bt('Remove',`S.series[${i}].cast.splice(${j},1);sv()`)}</div>`).join('')}${bt('+ Add cast member',`S.series[${i}].cast.push({name:'',char:'',ig:'',photo:''});sv()`)}
-  <h3>Episodes</h3>${s.eps.map((x,j)=>`<div class="card"><b>Episode ${j+1}</b>${fi('Title',p+'.eps.'+j+'.title')}${fi('Runtime (e.g. 24m)',p+'.eps.'+j+'.rt')}${ft('Description',p+'.eps.'+j+'.desc')}${fi('Video stream / embed URL (mp4, YouTube, Drive)',p+'.eps.'+j+'.url')}${fc('Plus exclusive',p+'.eps.'+j+'.plus')}${ff('Thumbnail (image link)',p+'.eps.'+j+'.thumb')}${bt('Remove',`S.series[${i}].eps.splice(${j},1);sv()`)}</div>`).join('')}${bt('+ Add episode',`S.series[${i}].eps.push({title:'New episode',rt:'24m',desc:'',url:'',plus:false,ar:'16:9',thumb:''});sv()`)}`:''}</div>`;
+  <h3>Episodes</h3>${s.eps.map((x,j)=>`<div class="card"><b>Episode ${j+1}</b>${fi('Title',p+'.eps.'+j+'.title')}${fi('Runtime (e.g. 24m)',p+'.eps.'+j+'.rt')}${ft('Description',p+'.eps.'+j+'.desc')}${fi('360p Video Link — Free (mp4, m3u8, YouTube, Drive)',p+'.eps.'+j+'.url360')}${fi('1080p Video Link — Plus Members (leave blank to show "1080p Not Available")',p+'.eps.'+j+'.url1080')}${fc('Plus exclusive',p+'.eps.'+j+'.plus')}${ff('Thumbnail (image link)',p+'.eps.'+j+'.thumb')}${bt('Remove',`S.series[${i}].eps.splice(${j},1);sv()`)}</div>`).join('')}${bt('+ Add episode',`S.series[${i}].eps.push({title:'New episode',rt:'24m',desc:'',url:'',url360:'',url1080:'',plus:false,ar:'16:9',thumb:''});sv()`)}`:''}</div>`;
 }
 function exp(){
   sv();
@@ -3195,4 +3428,4 @@ load();shell();addEventListener('hashchange',chk);chk();
   });
 </script>
 
-<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1798289158958" name="I0_1798289158958" src="https://urdu-plus-admin.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCTDMt5GBKtROFSZ3sIPJL2RONQ1nuFMPQ&amp;appName=%5BDEFAULT%5D&amp;v=13.5.1&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#id=I0_1798289158958&amp;_gfid=I0_1798289158958&amp;parent=https%3A%2F%2Fott.urduplus.workers.dev&amp;pfname=&amp;rpctoken=36263283" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
+<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1798289158958" name="I0_1798289158958" src="https://urdu-plus-admin.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCTDMt5GBKtROFSZ3sIPJL2RONQ1nuFMPQ&amp;appName=%5BDEFAULT%5D&amp;v=13.5.1&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#id=I0_1798289158958&amp;_gfid=I0_1798289158958&amp;parent=https%3A%2F%2Fott.urduplus.workers.dev&amp;pfname=&amp;rpctoken=36263283" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe><iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1798323781258" name="I0_1798323781258" src="https://urdu-plus-admin.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCTDMt5GBKtROFSZ3sIPJL2RONQ1nuFMPQ&amp;appName=%5BDEFAULT%5D&amp;v=13.5.1&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#id=I0_1798323781258&amp;_gfid=I0_1798323781258&amp;parent=https%3A%2F%2Fott.urduplus.workers.dev&amp;pfname=&amp;rpctoken=32152706" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
